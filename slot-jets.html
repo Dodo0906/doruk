@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Compressible Slot Jets in a Duct · Doruk Fetin Çelik</title>
+<meta name="description" content="ANSYS ICEM/CFX study of two subsonic slot jets mixing into a duct flow at Ma ≈ 0.65: structured y+ ≈ 1 mesh, SST, separation and convergence.">
+<meta property="og:title" content="Compressible Slot Jets in a Duct · Doruk Fetin Çelik">
+<meta property="og:description" content="ANSYS ICEM/CFX study of two subsonic slot jets mixing into a duct flow at Ma ≈ 0.65: structured y+ ≈ 1 mesh, SST, separation and convergence.">
+<meta property="og:url" content="https://doruk.cfd/slot-jets">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=1823a201">
+<link rel="icon" href="favicon.ico?v=1823a201" sizes="any">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=1823a201">
+<meta name="theme-color" content="#0d1114">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css?v=a179f523">
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="brand" href="./" aria-label="doruk.cfd, home" title="cfd reversed is dfc: Doruk Fetin Çelik">doruk<span class="tld">.<span class="flip" aria-hidden="true">cfd</span></span></a>
+    <div class="links">
+      <a href="projects.html" aria-current="page">Projects</a>
+      <a href="rover.html">Rover team</a>
+      <a href="cv.html">CV</a>
+      <button class="theme-btn" id="themeBtn" aria-label="Toggle dark mode" title="Toggle theme">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<header class="page-head">
+  <div class="wrap">
+    <a class="back" href="projects.html">← All projects</a>
+    <div class="eyebrow mono" style="font-size:13px">ANSYS ICEM CFD · CFX · Applied CFD, TUM, Summer 2026</div>
+    <h1>Compressible Slot Jets in a Duct</h1>
+    <p class="lede">Two slot jets inject air into a duct from above and below. The task was to set up the case properly from scratch and to explain what the solver produced: a structured mesh that resolves the wall layer, boundary conditions derived from the given stagnation state, and the right energy model for a compressible flow.</p>
+    <dl class="facts">
+      <div><dt>Year</dt><dd>2026 (Summer term)</dd></div>
+      <div><dt>Team</dt><dd>Sude Karataş, Doruk Fetin Çelik</dd></div>
+      <div><dt>Course</dt><dd>Applied CFD (Angewandte CFD), TUM</dd></div>
+      <div><dt>Tools</dt><dd>ANSYS ICEM CFD, CFX, CFD-Post</dd></div>
+    </dl>
+  </div>
+</header>
+
+<main class="wrap detail prose">
+
+  <section>
+    <h2>Mesh</h2>
+    <ul>
+      <li>A fully structured hexahedral mesh built in ICEM from 7 blocks, with block corners placed on every geometric corner so the grid stays orthogonal. It is one cell thick, with symmetry planes so that CFX solves it as a 2D case. 15,752 cells in total.</li>
+      <li>The first cell height (4.4 µm) was sized from a flat-plate wall-shear estimate to reach y+ ≈ 1. The result: mean y+ of 0.49–0.67 on all four walls and a maximum of 2.4, so the SST model resolves the viscous sublayer instead of modelling it.</li>
+      <li>Quality: minimum determinant 0.999 and minimum angle 89.99°. The only compromise is the near-wall aspect ratio (up to about 435:1), which is aligned with the flow.</li>
+    </ul>
+    <figure class="photo wide"><a href="img/acfd-mesh.webp" data-lightbox><img src="img/acfd-mesh.webp" alt="Structured hexahedral mesh with near-wall clustering" loading="lazy"></a><figcaption>Structured hexahedral mesh with near-wall clustering</figcaption></figure>
+  </section>
+
+  <section>
+    <h2>Physics setup</h2>
+    <ul>
+      <li><b>Inlets:</b> total pressure 2 bar and 298.15 K, from the given stagnation state. The mass flow is part of the solution. <b>Outlet:</b> average static pressure of 1.5 bar, because the jet wake is not yet mixed out at the outlet plane.</li>
+      <li><b>Viscosity chosen to enforce Re = 6·10<sup>4</sup>:</b> an isentropic expansion to the outlet pressure gives T = 274.6 K and ρ = 1.90 kg/m³, so μ = 9.99·10<sup>−5</sup> Pa·s. That is 5.5 times the value for air, which is allowed by similarity. The thermal conductivity was scaled by the same factor to keep Pr = 0.705.</li>
+      <li><b>Turbulence:</b> k–ω SST. It resolves the wall layer, is insensitive to the free-stream ω, and handles separation at the slot lips better than k–ε.</li>
+      <li><b>Energy:</b> the Total Energy model with viscous work, since the outlet Mach number is about 0.65 (Ma<sub>max</sub> = 0.84). High-resolution advection for both the flow and the turbulence equations.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Results</h2>
+    <div class="figs">
+      <figure class="photo"><a href="img/acfd-mach.webp" data-lightbox><img src="img/acfd-mach.webp" alt="Mach number: about 0.32 upstream, about 0.65 after the jets merge" loading="lazy"></a><figcaption>Mach number: about 0.32 upstream, about 0.65 after the jets merge</figcaption></figure>
+      <figure class="photo"><a href="img/acfd-mach-zoom.webp" data-lightbox><img src="img/acfd-mach-zoom.webp" alt="Upper jet meeting the crossflow at the slot lip" loading="lazy"></a><figcaption>Upper jet meeting the crossflow at the slot lip</figcaption></figure>
+      <figure class="photo"><a href="img/acfd-pressure.webp" data-lightbox><img src="img/acfd-pressure.webp" alt="Static pressure with iso-lines" loading="lazy"></a><figcaption>Static pressure with iso-lines</figcaption></figure>
+      <figure class="photo"><a href="img/acfd-separation.webp" data-lightbox><img src="img/acfd-separation.webp" alt="Separation and reverse flow behind the lip" loading="lazy"></a><figcaption>Separation and reverse flow behind the lip</figcaption></figure>
+    </div>
+    <ul>
+      <li>The duct keeps the same height, but the Mach number doubles from about 0.32 to about 0.65 because the jets add mass to the flow.</li>
+      <li>The lowest pressure (110.5 kPa) sits right at the lower slot lip. An isentropic expansion to that pressure would need Ma ≈ 0.96, but the local Mach number is only 0.28. The local total pressure is about 42% below the inlet value, which shows large separation losses rather than pure acceleration. The flow reattaches at x ≈ 16 mm on the lower wall and x ≈ 20 mm on the upper wall.</li>
+      <li>The u⁺–y⁺ profiles at the outlet follow u⁺ = y⁺ up to y⁺ ≈ 3, but neither shows a log layer. The flow leaving the domain is still recovering from the jets, so the outlet is too close to the slots for a developed boundary layer.</li>
+    </ul>
+    <figure class="photo wide"><a href="img/acfd-uplus.webp" data-lightbox><img src="img/acfd-uplus.webp" alt="u⁺ over y⁺ at the outlet, upper and lower wall" loading="lazy"></a><figcaption>u⁺ over y⁺ at the outlet, upper and lower wall</figcaption></figure>
+  </section>
+
+  <section>
+    <h2>Convergence</h2>
+    <p>With RMS targets of 10<sup>−4</sup>, 10<sup>−5</sup> and 10<sup>−6</sup> (229, 496 and 2000 iterations), the Mach fields are practically identical. The differences stay within one contour band in the mixing layers. The energy residual plateaus at 2.4·10<sup>−6</sup> with a cell-to-cell pattern in the shear layers, while all imbalances are 0.0000%. The final run used the strict target, but 10<sup>−5</sup> would have been enough for engineering accuracy.</p>
+  </section>
+
+  <div class="next-links"><a class="btn" href="projects.html">All projects</a><a class="btn" href="cv.html">CV</a></div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="yr"></span> Doruk Fetin Çelik</span>
+    <span class="mono"><a href="mailto:dorukfcelik@gmail.com">Email</a> · <a href="https://linkedin.com/in/fetin" target="_blank" rel="noopener">LinkedIn</a></span>
+  </div>
+</footer>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Image viewer" hidden>
+  <button class="x" aria-label="Close">✕</button>
+  <button class="prev" aria-label="Previous image">‹</button>
+  <figure><img alt=""><figcaption></figcaption></figure>
+  <button class="next" aria-label="Next image">›</button>
+</div>
+
+<script src="assets/main.js?v=616c1f00"></script>
+</body>
+</html>
