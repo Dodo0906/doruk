@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sun-Heated 3D-Printed Gyroid Clay Façade Cladding · Doruk Fetin Çelik</title>
-<meta name="description" content="Conjugate heat transfer CFD of a ventilated, 3D-printed gyroid clay façade layer. Ongoing, 2026.">
+<meta name="description" content="Conjugate heat transfer CFD of ventilated 3D-printed gyroid clay bricks in front of a sun-heated wall.">
 <meta property="og:title" content="Sun-Heated 3D-Printed Gyroid Clay Façade Cladding · Doruk Fetin Çelik">
-<meta property="og:description" content="Conjugate heat transfer CFD of a ventilated, 3D-printed gyroid clay façade layer. Ongoing, 2026.">
+<meta property="og:description" content="Conjugate heat transfer CFD of ventilated 3D-printed gyroid clay bricks in front of a sun-heated wall.">
 <meta property="og:url" content="https://doruk.cfd/gyroid-cladding">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -34,22 +34,61 @@
 <header class="page-head">
   <div class="wrap">
     <a class="back" href="projects.html">← All projects</a>
-    <div class="eyebrow mono" style="font-size:13px">STAR-CCM+ · MATLAB/Simscape · Ongoing (2026)</div>
+    <div class="eyebrow mono" style="font-size:13px">STAR-CCM+ · MATLAB/Simscape · Ongoing, 2026</div>
     <h1>Sun-Heated 3D-Printed Gyroid Clay Façade Cladding</h1>
-    <p class="lede">Conjugate heat transfer CFD of a ventilated, 3D-printed gyroid clay façade layer. Ongoing, 2026.</p>
+    <p class="lede">Can a layer of 3D-printed clay bricks with a gyroid lattice inside keep a sun-heated wall cooler, using only the air that rises through it?</p>
+    <dl class="facts">
+      <div><dt>Status</dt><dd>Ongoing (Nov 2026)</dd></div>
+      <div><dt>Role</dt><dd>CFD, reduced-order models, reporting</dd></div>
+      <div><dt>Tools</dt><dd>STAR-CCM+, MATLAB, Simscape</dd></div>
+      <div><dt>Case</dt><dd>West façade, Adana, hot design day</dd></div>
+    </dl>
   </div>
 </header>
 
-<main class="wrap detail">
-<article class="card">
-        <div class="media tall">
-          <a href="img/gyroid-brick-side.webp" data-lightbox><img src="img/gyroid-brick-side.webp" alt="3D-printed gyroid clay brick, side view" loading="lazy" style="object-fit:cover"></a>
-          <a href="img/gyroid-brick-top.webp" data-lightbox><img src="img/gyroid-brick-top.webp" alt="3D-printed gyroid clay brick, top view showing the lattice" loading="lazy" style="object-fit:cover"></a>
-          <a class="narrow" href="img/gyroid-velocity.webp" data-lightbox><img src="img/gyroid-velocity.webp" alt="Buoyancy-driven air velocity inside the gyroid channels" loading="lazy"></a>
-        </div>
-        <p>Conjugate heat transfer CFD of 3D-printed gyroid clay bricks placed in front of an existing wall. Air rises through the lattice by buoyancy alone, with no fan. The model uses the printed G-code geometry and includes radiation in the pores. Mesh independence was checked with GCI (±0.5% on heat into the room). 1D and Simscape models calibrated on the CFD scale the results to storey height and through the day, and both passed blind tests against 10-brick CFD runs.</p>
-        <p style="margin-top:8px">With air openings every 0.2 m, the ventilated gyroid layer lets 44% less heat into the room than a bare wall at the hottest hour, and 33% less over a hot day. At peak hour a plain clay cavity performs just as well. Over the whole day, a gyroid with larger 55 mm cells outperforms the cavity.</p>
-      </article>
+<main class="wrap detail prose">
+
+  <section>
+    <h2>The idea</h2>
+    <p>Unfired clay bricks are printed with a gyroid lattice inside: continuous wavy clay walls with connected air paths between them. The bricks sit in front of an existing 200 mm wall. The sun heats their outer face, the air in the pores warms up and rises, and part of the heat leaves through the top openings. There is no fan. The rest of the heat goes through the wall into the room, and that is the number the study tries to reduce.</p>
+    <div class="figs">
+      <figure class="photo"><a href="img/gyroid-brick-side.webp" data-lightbox><img src="img/gyroid-brick-side.webp" alt="Printed brick, side view (40 mm gyroid cell, 3.5 mm track)" loading="lazy"></a><figcaption>Printed brick, side view (40 mm gyroid cell, 3.5 mm track)</figcaption></figure>
+      <figure class="photo"><a href="img/gyroid-brick-top.webp" data-lightbox><img src="img/gyroid-brick-top.webp" alt="Printed brick, top view of the lattice" loading="lazy"></a><figcaption>Printed brick, top view of the lattice</figcaption></figure>
+    </div>
+  </section>
+
+  <section>
+    <h2>Method</h2>
+    <ul>
+      <li><b>Conjugate CFD</b> in STAR-CCM+: air and clay solved together, buoyancy-driven flow only, radiation inside the pores. Five and ten stacked bricks, built from the printed G-code geometry.</li>
+      <li><b>Comparison layers</b> on the same rig: bare wall, solid clay layer, sealed bricks and a plain ventilated clay cavity.</li>
+      <li><b>Mesh independence</b> with the GCI method: ±0.5% on the heat into the room.</li>
+      <li><b>Reduced models</b>: a 1D model and a Simscape model calibrated on the CFD carry the result to storey height and through a full day for four façade orientations. Both passed blind tests against 10-brick CFD runs that they were not fitted to.</li>
+    </ul>
+    <div class="figs">
+      <figure class="photo"><a href="img/gyroid-air-temp.webp" data-lightbox><img src="img/gyroid-air-temp.webp" alt="Air speed and temperature inside sealed and ventilated gyroid bricks" loading="lazy"></a><figcaption>Air speed and temperature inside sealed and ventilated gyroid bricks</figcaption></figure>
+      <figure class="photo"><a href="img/gyroid-heat-balance.webp" data-lightbox><img src="img/gyroid-heat-balance.webp" alt="Where the solar heat goes: carried out by the air vs. into the room" loading="lazy"></a><figcaption>Where the solar heat goes: carried out by the air vs. into the room</figcaption></figure>
+    </div>
+  </section>
+
+  <section>
+    <h2>Results so far</h2>
+    <p>Hottest hour: sol-air temperature 64 °C, outdoor air 38 °C, room 25 °C.</p>
+    <ul>
+      <li><b>Short air paths matter.</b> With openings every 0.2 m, the ventilated gyroid lets 44% less heat into the room than the bare wall at the hottest hour and 33% less over the day. In a storey-high channel the air reaches the clay temperature within about 0.3 m, and the benefit drops to 27% and 25%.</li>
+      <li><b>A plain cavity does better as a single layer.</b> A ventilated cavity with the same amount of clay lets 13–19% less heat in at the peak and 6–7% less over the day.</li>
+      <li><b>A larger cell does not help.</b> The scaled-up model predicted a gain for a 55 mm cell, but its CFD showed the opposite: 5% more heat into the room and 9% less air flow. The pores are wider, but the clay–air area is 24% smaller, so the air heats up less and the draft weakens.</li>
+      <li><b>A second, free air channel works best.</b> Hanging the gyroid 20 mm in front of the wall gives 18% / 10% less heat than a standard solid-leaf ventilated façade. Two plain clay leaves with two gaps do as well or better, so the gain comes from the second channel.</li>
+      <li><b>Over the day the gap narrows.</b> At night the layer acts as insulation. On the north façade the gyroid lets 5–8% less heat in than the plain cavity, on the east the two are within 3%, and on the west the cavity is 6–7% better.</li>
+    </ul>
+    <figure class="photo wide"><a href="img/gyroid-daily.webp" data-lightbox><img src="img/gyroid-daily.webp" alt="Heat into the room over the hot day for the four façade orientations" loading="lazy"></a><figcaption>Heat into the room over the hot day for the four façade orientations</figcaption></figure>
+  </section>
+
+  <section>
+    <h2>Next</h2>
+    <p>Model the outdoor air in front of the bricks, stack two segments to see how much warm exhaust the upper inlet draws, run CFD of the gyroid with a rear gap and of two plain leaves, and replace the assumed clay conductivity (0.8 W/mK) with a measured value.</p>
+  </section>
+
   <div class="next-links"><a class="btn" href="projects.html">All projects</a><a class="btn" href="cv.html">CV</a></div>
 </main>
 

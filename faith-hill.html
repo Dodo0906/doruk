@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Turbulence Model Benchmarking: NASA FAITH Hill · Doruk Fetin Çelik</title>
-<meta name="description" content="k–ω SST, Reynolds stress and LES compared against NASA PIV data for 3D separated flow.">
+<meta name="description" content="k–ω SST, Reynolds stress and LES compared against NASA PIV data for 3D separated flow over the FAITH hill.">
 <meta property="og:title" content="Turbulence Model Benchmarking: NASA FAITH Hill · Doruk Fetin Çelik">
-<meta property="og:description" content="k–ω SST, Reynolds stress and LES compared against NASA PIV data for 3D separated flow.">
+<meta property="og:description" content="k–ω SST, Reynolds stress and LES compared against NASA PIV data for 3D separated flow over the FAITH hill.">
 <meta property="og:url" content="https://doruk.cfd/faith-hill">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -34,19 +34,57 @@
 <header class="page-head">
   <div class="wrap">
     <a class="back" href="projects.html">← All projects</a>
-    <div class="eyebrow mono" style="font-size:13px">STAR-CCM+</div>
+    <div class="eyebrow mono" style="font-size:13px">STAR-CCM+ · MATLAB · ME 421 Turbulent Flows, Jan 2025</div>
     <h1>Turbulence Model Benchmarking: NASA FAITH Hill</h1>
-    <p class="lede">k–ω SST, Reynolds stress and LES compared against NASA PIV data for 3D separated flow.</p>
+    <p class="lede">How well do common turbulence models predict 3D separated flow behind a smooth hill? We compared three of them against NASA wind-tunnel measurements.</p>
+    <dl class="facts">
+      <div><dt>Team</dt><dd>Alper Kağan Öksüz, Doruk Fetin Çelik</dd></div>
+      <div><dt>Course</dt><dd>ME 421 Turbulent Flows and Modeling</dd></div>
+      <div><dt>Tools</dt><dd>STAR-CCM+, MATLAB</dd></div>
+      <div><dt>Reference data</dt><dd>NASA FAITH hill PIV</dd></div>
+    </dl>
   </div>
 </header>
 
-<main class="wrap detail">
-<article class="card">
-        <div class="media">
-          <a href="img/faith-streamlines.webp" data-lightbox><img src="img/faith-streamlines.webp" alt="Streamlines over the FAITH hill showing 3D separation and wake" loading="lazy"></a>
-        </div>
-        <p>Compared k–ω SST, Reynolds stress and LES predictions of 3D separated flow against NASA PIV data on a 1.6M-cell mesh. Grid resolution turned out to be the main limit on near-wall accuracy.</p>
-      </article>
+<main class="wrap detail prose">
+
+  <section>
+    <h2>Case</h2>
+    <p>The FAITH hill is an axisymmetric bump with height h = 3 cos(πr/9) + 3 inches (6 inches at the top), placed in a 48 × 32 × 120 inch wind-tunnel test section with a 165 ft/s inflow. The flow separates behind the hill and forms a pair of counter-rotating vortices, which makes it a standard test for turbulence models.</p>
+    <figure class="photo wide"><a href="img/faith-mesh.webp" data-lightbox><img src="img/faith-mesh.webp" alt="Polyhedral mesh with 10 prism layers on the hill (1.6 M cells)" loading="lazy"></a><figcaption>Polyhedral mesh with 10 prism layers on the hill (1.6 M cells)</figcaption></figure>
+  </section>
+
+  <section>
+    <h2>Setup</h2>
+    <ul>
+      <li><b>Mesh:</b> 1.6 million polyhedral cells, 1 inch base size, 10 prism layers and a refined surface on the hill. This is coarse for LES but was the limit of our computing resources.</li>
+      <li><b>k–ω SST</b> with γ–Re<sub>θ</sub> transition and all-y+ wall treatment, run implicit unsteady.</li>
+      <li><b>Reynolds stress transport</b> with elliptic blending, to capture anisotropic turbulence.</li>
+      <li><b>LES</b> with the Smagorinsky subgrid model, with time-averaged fields from field-mean monitors.</li>
+      <li>Velocity, Reynolds-stress and turbulent kinetic energy profiles on the centre plane were post-processed in MATLAB and compared with the NASA data.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Results</h2>
+    <div class="figs">
+      <figure class="photo"><a href="img/faith-sst-3d.webp" data-lightbox><img src="img/faith-sst-3d.webp" alt="k–ω SST: streamlines over the hill" loading="lazy"></a><figcaption>k–ω SST: streamlines over the hill</figcaption></figure>
+      <figure class="photo"><a href="img/faith-separation.webp" data-lightbox><img src="img/faith-separation.webp" alt="Separation and wake vortex behind the hill" loading="lazy"></a><figcaption>Separation and wake vortex behind the hill</figcaption></figure>
+      <figure class="photo"><a href="img/faith-streamlines.webp" data-lightbox><img src="img/faith-streamlines.webp" alt="Streamlines in the separated region" loading="lazy"></a><figcaption>Streamlines in the separated region</figcaption></figure>
+      <figure class="photo"><a href="img/faith-tke.webp" data-lightbox><img src="img/faith-tke.webp" alt="Turbulent kinetic energy on the centre plane" loading="lazy"></a><figcaption>Turbulent kinetic energy on the centre plane</figcaption></figure>
+    </div>
+    <ul>
+      <li><b>k–ω SST</b> matched the measured velocities closely and predicted the separation location and the upward vortex motion. It differed near the wall, where our wall mesh was too coarse. It was the fastest and most robust of the three.</li>
+      <li><b>RST</b> resolved anisotropic stresses, but its Reynolds-stress profiles needed a finer mesh in the vortex-dominated region to match the experiment.</li>
+      <li><b>LES</b> showed the large eddies and the separation zone, but the grid was too coarse to resolve smaller turbulent structures.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Takeaway</h2>
+    <p>For this flow, grid resolution limited accuracy more than the choice of model. With the available computing power, SST gave the best result for its cost. Better accuracy would need a finer near-wall mesh or a hybrid RANS–LES approach.</p>
+  </section>
+
   <div class="next-links"><a class="btn" href="projects.html">All projects</a><a class="btn" href="cv.html">CV</a></div>
 </main>
 

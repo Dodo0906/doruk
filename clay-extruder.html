@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Custom Clay Extruder for 3D Printing · Doruk Fetin Çelik</title>
-<meta name="description" content="Bachelor&#x27;s thesis: non-Newtonian CFD of clay flow through a screw extruder, plus design and testing.">
+<meta name="description" content="Bachelor&#x27;s thesis: design, CFD and testing of a screw-controlled clay extruder and pump for 3D printing.">
 <meta property="og:title" content="Custom Clay Extruder for 3D Printing · Doruk Fetin Çelik">
-<meta property="og:description" content="Bachelor&#x27;s thesis: non-Newtonian CFD of clay flow through a screw extruder, plus design and testing.">
+<meta property="og:description" content="Bachelor&#x27;s thesis: design, CFD and testing of a screw-controlled clay extruder and pump for 3D printing.">
 <meta property="og:url" content="https://doruk.cfd/clay-extruder">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -34,23 +34,71 @@
 <header class="page-head">
   <div class="wrap">
     <a class="back" href="projects.html">← All projects</a>
-    <div class="eyebrow mono" style="font-size:13px">STAR-CCM+ · MATLAB</div>
+    <div class="eyebrow mono" style="font-size:13px">STAR-CCM+ · MATLAB · Inventor · Bachelor's thesis, 2024 – 2025</div>
     <h1>Custom Clay Extruder for 3D Printing</h1>
-    <p class="lede">Bachelor's thesis: non-Newtonian CFD of clay flow through a screw extruder, plus design and testing.</p>
+    <p class="lede">Clay is hard to extrude evenly: it has a yield stress, thins under shear and clogs easily. We designed, simulated, built and tested a pump and a screw-controlled nozzle for a clay 3D printer.</p>
+    <dl class="facts">
+      <div><dt>Team</dt><dd>Alper Kağan Öksüz, Doruk Fetin Çelik</dd></div>
+      <div><dt>Supervisors</dt><dd>Özgür Ertunç, Özkan Bebek</dd></div>
+      <div><dt>Course</dt><dd>ME 401–402 Senior Project, Özyeğin University</dd></div>
+      <div><dt>Tools</dt><dd>STAR-CCM+, MATLAB, Autodesk Inventor</dd></div>
+    </dl>
   </div>
 </header>
 
-<main class="wrap detail">
-<article class="card">
-        <div class="video" style="margin-bottom:0;border-radius:14px 14px 0 0">
-          <iframe src="https://www.youtube-nocookie.com/embed/-41aT91R-9E?rel=0" title="Custom clay 3D printer: bachelor's thesis video" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-        </div>
-        <div class="media tall" style="margin-top:0;border-radius:0">
-          <a href="img/clay-nozzle-150rpm.webp" data-lightbox><img src="img/clay-nozzle-150rpm.webp" alt="Animated axial velocity of clay flow through the screw extruder nozzle at 150 rpm" loading="lazy"></a>
-          <a href="img/clay-nozzle-angled.webp" data-lightbox><img src="img/clay-nozzle-angled.webp" alt="Clay velocity field in the angled-inlet extruder design at 250 rpm" loading="lazy"></a>
-        </div>
-        <p>Transient non-Newtonian CFD of clay flowing through a screw-driven extruder nozzle, using Herschel–Bulkley rheology. I compared screw speeds (0, 50, 150 and 250 rpm) and inlet geometries using velocity and vorticity fields. I also worked on the screw, nozzle and pump design, MATLAB analyses, manufacturing and experimental testing of the extruder. Video: our thesis clay 3D printer. Images: axial velocity at 150 rpm (left) and the angled-inlet design at 250 rpm (right).</p>
-      </article>
+<main class="wrap detail prose">
+
+  <section>
+    <div class="video-embed"><iframe src="https://www.youtube-nocookie.com/embed/-41aT91R-9E?rel=0" title="Clay 3D printer: bachelor&#x27;s thesis video" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+  </section>
+
+  <section>
+    <h2>Clay rheology</h2>
+    <p>We fitted a Herschel–Bulkley model to rheometer data in MATLAB: yield stress τ<sub>0</sub> = 295.6 Pa, consistency k = 12.86 Pa·s<sup>n</sup>, flow index n = 0.625. Since n &lt; 1 the clay is shear-thinning, so it flows more easily where the screw and walls shear it. These values were added to STAR-CCM+ as a custom non-Newtonian material.</p>
+  </section>
+
+  <section>
+    <h2>CFD of the nozzle</h2>
+    <p><b>Without a screw:</b> steady laminar viscous flow through a conical nozzle (2.5 mm inlet radius, 1.5 mm outlet) at 6 bar, on a 276,000-cell mesh with prism layers. Velocity, pressure and shear-rate fields showed the highest shear at the inlet and outlet edges.</p>
+    <p><b>With a rotating screw:</b> two regions, the screw and the nozzle, coupled through interfaces, with polyhedral and prism-layer meshes (about 400,000 cells). 2 bar feed pressure, 5 mm inlet radius and 2.8 mm outlet radius. We swept the screw speed:</p>
+    <table class="data">
+      <thead><tr><th>Screw speed (rpm)</th><td>0</td><td>50</td><td>100</td><td>200</td><td>400</td></tr></thead>
+      <tbody><tr><th>Outlet velocity (mm/s)</th><td>96.3</td><td>100.7</td><td>106.0</td><td>112.9</td><td>130.9</td></tr></tbody>
+    </table>
+    <ul>
+      <li>At this feed pressure the flow is pressure-dominated, and the viscosity sits near its minimum almost everywhere. The screw adds roughly 5 mm/s per 50 rpm.</li>
+      <li>The gap between the screw and the nozzle wall decides how much control the screw has. With a large gap the clay bypasses the screw flights.</li>
+      <li>Lowering the feed pressure gives the screw more control over the extrusion rate.</li>
+    </ul>
+    <div class="figs">
+      <figure class="photo"><a href="img/clay-nozzle-150rpm.webp" data-lightbox><img src="img/clay-nozzle-150rpm.webp" alt="Axial velocity in the screw nozzle (animation)" loading="lazy"></a><figcaption>Axial velocity in the screw nozzle (animation)</figcaption></figure>
+      <figure class="photo"><a href="img/clay-screw-streamlines.webp" data-lightbox><img src="img/clay-screw-streamlines.webp" alt="Streamlines following the screw flights" loading="lazy"></a><figcaption>Streamlines following the screw flights</figcaption></figure>
+    </div>
+  </section>
+
+  <section>
+    <h2>Hardware</h2>
+    <ul>
+      <li><b>Pump:</b> a 60 mm aluminium tube with machined lids, sealed by a TPU (Shore 95) piston with an interference fit. It works either pneumatically or as a ram driven by a stepper motor through a T10 lead screw.</li>
+      <li><b>Nozzle:</b> an auger screw driven by a NEMA 17 motor. After leaks into the bearing, we redesigned the groove and screw pitch and added TPU seal rings.</li>
+      <li><b>Printer:</b> a belt-driven gantry with about ±0.01 mm positioning accuracy.</li>
+    </ul>
+    <div class="figs">
+      <figure class="photo"><a href="img/clay-pump-cad.webp" data-lightbox><img src="img/clay-pump-cad.webp" alt="Clay pump design" loading="lazy"></a><figcaption>Clay pump design</figcaption></figure>
+      <figure class="photo"><a href="img/clay-nozzle-section.webp" data-lightbox><img src="img/clay-nozzle-section.webp" alt="Section of the screw nozzle" loading="lazy"></a><figcaption>Section of the screw nozzle</figcaption></figure>
+    </div>
+  </section>
+
+  <section>
+    <h2>Tests</h2>
+    <p>The pump extruded smoothly from 1 to 6 bar with no clumping or pulsing. In a water leak test the piston let through a single drop. In print tests, soft clay mixtures collapsed as the layers built up. Stiffer mixtures fixed that, but then the NEMA 17 could not drive the screw, so the next step is a higher-torque motor or a gear reduction.</p>
+    <div class="figs three">
+      <figure class="photo"><a href="img/clay-printing.webp" data-lightbox><img src="img/clay-printing.webp" alt="Printing a rectangular test part" loading="lazy"></a><figcaption>Printing a rectangular test part</figcaption></figure>
+      <figure class="photo"><a href="img/clay-print-ring.webp" data-lightbox><img src="img/clay-print-ring.webp" alt="Printed ring" loading="lazy"></a><figcaption>Printed ring</figcaption></figure>
+      <figure class="photo"><a href="img/clay-print-coil.webp" data-lightbox><img src="img/clay-print-coil.webp" alt="Printed cylinder" loading="lazy"></a><figcaption>Printed cylinder</figcaption></figure>
+    </div>
+  </section>
+
   <div class="next-links"><a class="btn" href="projects.html">All projects</a><a class="btn" href="cv.html">CV</a></div>
 </main>
 
