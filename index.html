@@ -39,7 +39,7 @@ a:hover{text-decoration:underline}
 /* nav */
 nav{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 nav .wrap{display:flex;align-items:center;justify-content:space-between;height:56px;gap:12px}
-nav .brand{font-weight:700;color:var(--text);letter-spacing:-.01em}
+nav .brand{font-weight:600;color:var(--text);letter-spacing:-.01em}
 nav .links{display:flex;gap:20px;align-items:center}
 nav .links a{color:var(--muted);font-size:14px;font-weight:500}
 nav .links a:hover{color:var(--text);text-decoration:none}
@@ -51,18 +51,18 @@ nav .links a:hover{color:var(--text);text-decoration:none}
 header.hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
 #flow{position:absolute;inset:0;width:100%;height:100%;display:block}
 .hero .wrap{position:relative;padding-top:96px;padding-bottom:88px}
-.eyebrow{font-size:13px;color:var(--accent);letter-spacing:.04em;margin-bottom:14px}
-h1{font-size:clamp(36px,7vw,58px);line-height:1.05;letter-spacing:-.03em;font-weight:700}
+.eyebrow{font-size:15px;color:var(--accent);margin-bottom:14px}
+h1{font-size:clamp(36px,7vw,58px);line-height:1.05;letter-spacing:-.02em;font-weight:500}
 .lede{margin-top:18px;max-width:560px;font-size:18px;color:var(--muted)}
 .cta{margin-top:28px;display:flex;flex-wrap:wrap;gap:10px}
-.btn{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:10px;font-size:14px;font-weight:600;border:1px solid var(--line);background:var(--surface);color:var(--text)}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:10px;font-size:14px;font-weight:500;border:1px solid var(--line);background:var(--surface);color:var(--text)}
 .btn:hover{text-decoration:none;border-color:var(--accent)}
 .btn.primary{background:var(--accent);border-color:var(--accent);color:var(--bg)}
 .meta{margin-top:26px;display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;color:var(--muted)}
 
 /* sections */
 section{padding:72px 0 8px}
-h2{font-size:13px;text-transform:uppercase;letter-spacing:.12em;color:var(--muted);font-weight:600;margin-bottom:24px;display:flex;align-items:center;gap:12px}
+h2{font-size:15px;color:var(--muted);font-weight:500;margin-bottom:24px;display:flex;align-items:center;gap:12px}
 h2::after{content:"";flex:1;height:1px;background:var(--line)}
 .about p{font-size:18px;max-width:700px}
 .about p + p{margin-top:14px}
@@ -70,7 +70,7 @@ h2::after{content:"";flex:1;height:1px;background:var(--line)}
 .item{display:grid;grid-template-columns:170px 1fr;gap:20px;padding:18px 0;border-top:1px solid var(--line)}
 .item:first-of-type{border-top:none}
 .item .when{font-size:13px;color:var(--muted);padding-top:3px}
-.item h3{font-size:17px;font-weight:600;letter-spacing:-.01em}
+.item h3{font-size:17px;font-weight:500;letter-spacing:-.01em}
 .item .sub{color:var(--muted);font-size:15px}
 .item ul{margin-top:8px;padding-left:18px;color:var(--text)}
 .item li{margin:4px 0;font-size:15px}
@@ -80,15 +80,15 @@ h2::after{content:"";flex:1;height:1px;background:var(--line)}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
 .courses{margin-top:12px;display:grid;gap:12px}
 .course-group .chips{margin-top:6px}
-.cg-label{font-size:11.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
-.chip{font-size:12px;padding:3px 9px;border-radius:999px;background:var(--accent-soft);color:var(--accent);font-weight:500}
+.cg-label{font-size:12.5px;color:var(--muted)}
+.chip{font-size:12px;padding:3px 8px;border-radius:6px;background:var(--accent-soft);color:var(--accent);font-weight:500}
 
 .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
 @media (max-width:640px){.grid{grid-template-columns:1fr}}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px;box-shadow:var(--shadow);display:flex;flex-direction:column;transition:border-color .2s,transform .2s}
-.card:hover{border-color:var(--accent);transform:translateY(-2px)}
+.card:hover{border-color:color-mix(in srgb,var(--accent) 45%,var(--line))}
 .card .tool{font-size:12px;color:var(--accent)}
-.card h3{font-size:16px;font-weight:600;margin:6px 0 8px;letter-spacing:-.01em;line-height:1.35}
+.card h3{font-size:16px;font-weight:500;margin:6px 0 8px;letter-spacing:-.01em;line-height:1.35}
 .card p{font-size:14.5px;color:var(--muted)}
 .card.wide{grid-column:1/-1}
 .media{margin:-20px -20px 16px;border-bottom:1px solid var(--line);background:#fff;border-radius:14px 14px 0 0;overflow:hidden;display:flex;gap:1px}
@@ -121,7 +121,7 @@ button.badge.active b{color:var(--accent)}
 .photo a{display:block}
 .photo img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;transition:transform .4s}
 .photo.light img{background:#fff}
-.photo a:hover img{transform:scale(1.03)}
+.photo a:hover img{opacity:.92}
 .photo figcaption{font-size:12.5px;color:var(--muted);padding:8px 12px}
 .hero-photo img{aspect-ratio:16/10}
 .gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:20px}
@@ -131,7 +131,7 @@ button.badge.active b{color:var(--accent)}
 
 .skills{display:grid;gap:14px}
 .skill-row{display:grid;grid-template-columns:170px 1fr;gap:20px;align-items:start}
-.skill-row .label{font-size:14px;font-weight:600;padding-top:3px}
+.skill-row .label{font-size:14px;font-weight:500;padding-top:3px}
 @media (max-width:640px){.skill-row{grid-template-columns:1fr;gap:4px}}
 
 .contact{padding-bottom:72px}
@@ -143,6 +143,17 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
 .reveal{opacity:0;transform:translateY(12px);transition:opacity .6s ease,transform .6s ease}
 .reveal.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}.card:hover{transform:none}}
+/* lightbox */
+.lb{position:fixed;inset:0;z-index:50;display:none;align-items:center;justify-content:center;padding:24px;background:rgba(8,10,12,.88)}
+.lb.open{display:flex}
+.lb figure{margin:0;max-width:min(1200px,100%);max-height:100%;display:flex;flex-direction:column;align-items:center;gap:10px}
+.lb img{max-width:100%;max-height:calc(100vh - 110px);object-fit:contain;border-radius:8px;background:#fff}
+.lb figcaption{color:#c9d1d6;font-size:14px;text-align:center;max-width:720px}
+.lb button{position:absolute;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);color:#fff;width:40px;height:40px;border-radius:8px;cursor:pointer;font-size:18px;line-height:1}
+.lb button:hover{background:rgba(255,255,255,.16)}
+.lb .x{top:16px;right:16px}.lb .prev{left:16px;top:50%;transform:translateY(-50%)}.lb .next{right:16px;top:50%;transform:translateY(-50%)}
+@media (max-width:640px){.lb .prev,.lb .next{top:auto;bottom:16px;transform:none}}
+[data-lightbox]{cursor:zoom-in}
 </style>
 </head>
 <body>
@@ -167,18 +178,17 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
 <header class="hero" id="top">
   <canvas id="flow" aria-hidden="true"></canvas>
   <div class="wrap">
-    <div class="eyebrow mono">// mechanical engineer · cfd · aerodynamics</div>
+    <div class="eyebrow">Mechanical engineer · CFD and aerodynamics</div>
     <h1>Doruk Fetin Çelik</h1>
     <p class="lede">M.Sc. Mechanical Engineering student at the Technical University of Munich, working on computational fluid dynamics, aerodynamics and thermofluids.</p>
     <div class="cta">
-      <a class="btn primary" href="#projects">See projects</a>
-      <a class="btn" href="mailto:dorukfcelik@gmail.com">Email me</a>
+      <a class="btn primary" href="mailto:dorukfcelik@gmail.com">Email me</a>
       <a class="btn" href="https://linkedin.com/in/fetin" target="_blank" rel="noopener">LinkedIn ↗</a>
     </div>
     <div class="meta mono">
-      <span>📍 Munich, Germany</span>
-      <span>🎓 TUM · M.Sc. 2027</span>
-      <span>🗣 TR · EN · DE</span>
+      <span>Munich, Germany</span>
+      <span>TUM, M.Sc. 2027</span>
+      <span>Turkish, English, German</span>
     </div>
   </div>
 </header>
@@ -196,9 +206,9 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
     <div class="grid">
       <article class="card wide">
         <div class="media tall">
-          <a href="img/gyroid-brick-side.webp" target="_blank"><img src="img/gyroid-brick-side.webp" alt="3D-printed gyroid clay brick, side view" loading="lazy" style="object-fit:cover"></a>
-          <a href="img/gyroid-brick-top.webp" target="_blank"><img src="img/gyroid-brick-top.webp" alt="3D-printed gyroid clay brick, top view showing the lattice" loading="lazy" style="object-fit:cover"></a>
-          <a class="narrow" href="img/gyroid-velocity.webp" target="_blank"><img src="img/gyroid-velocity.webp" alt="Buoyancy-driven air velocity inside the gyroid channels" loading="lazy"></a>
+          <a href="img/gyroid-brick-side.webp" data-lightbox><img src="img/gyroid-brick-side.webp" alt="3D-printed gyroid clay brick, side view" loading="lazy" style="object-fit:cover"></a>
+          <a href="img/gyroid-brick-top.webp" data-lightbox><img src="img/gyroid-brick-top.webp" alt="3D-printed gyroid clay brick, top view showing the lattice" loading="lazy" style="object-fit:cover"></a>
+          <a class="narrow" href="img/gyroid-velocity.webp" data-lightbox><img src="img/gyroid-velocity.webp" alt="Buoyancy-driven air velocity inside the gyroid channels" loading="lazy"></a>
         </div>
         <span class="tool mono">STAR-CCM+ · MATLAB/Simscape · Ongoing (2026)</span>
         <h3>Sun-Heated 3D-Printed Gyroid Clay Façade Cladding</h3>
@@ -218,8 +228,8 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
           <iframe src="https://www.youtube-nocookie.com/embed/-41aT91R-9E?rel=0" title="Custom clay 3D printer: bachelor's thesis video" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
         </div>
         <div class="media tall" style="margin-top:0;border-radius:0">
-          <a href="img/clay-nozzle-150rpm.webp" target="_blank"><img src="img/clay-nozzle-150rpm.webp" alt="Animated axial velocity of clay flow through the screw extruder nozzle at 150 rpm" loading="lazy"></a>
-          <a href="img/clay-nozzle-angled.webp" target="_blank"><img src="img/clay-nozzle-angled.webp" alt="Clay velocity field in the angled-inlet extruder design at 250 rpm" loading="lazy"></a>
+          <a href="img/clay-nozzle-150rpm.webp" data-lightbox><img src="img/clay-nozzle-150rpm.webp" alt="Animated axial velocity of clay flow through the screw extruder nozzle at 150 rpm" loading="lazy"></a>
+          <a href="img/clay-nozzle-angled.webp" data-lightbox><img src="img/clay-nozzle-angled.webp" alt="Clay velocity field in the angled-inlet extruder design at 250 rpm" loading="lazy"></a>
         </div>
         <span class="tool mono">STAR-CCM+ · MATLAB</span>
         <h3>Custom Clay Extruder for 3D Printing (Bachelor's Thesis)</h3>
@@ -227,7 +237,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
       </article>
       <article class="card">
         <div class="media">
-          <a href="img/faith-streamlines.webp" target="_blank"><img src="img/faith-streamlines.webp" alt="Streamlines over the FAITH hill showing 3D separation and wake" loading="lazy"></a>
+          <a href="img/faith-streamlines.webp" data-lightbox><img src="img/faith-streamlines.webp" alt="Streamlines over the FAITH hill showing 3D separation and wake" loading="lazy"></a>
         </div>
         <span class="tool mono">STAR-CCM+</span>
         <h3>Turbulence Model Benchmarking: NASA FAITH Hill</h3>
@@ -260,16 +270,16 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
           <h3 style="font-size:18px">Project &amp; Mechanical Team Leader</h3>
           <p>I worked on the team's rovers at five competitions. I led mechanical design and integration across the team: the chassis, a six-DOF robotic arm with cycloidal gearboxes, the rocker-bogie suspension, and lightweight gyroid-lattice wheels designed in nTop. The work included structural FEA, topology optimization, GD&amp;T drawings, BOMs and budgeting.</p>
           <div class="badges" role="tablist" aria-label="Competition videos">
-            <button class="badge" data-vid="9LgpOI0dxmw" data-cap="URC 2023: System Acceptance Review video"><b>URC 2023 ▶</b><span>University Rover Challenge · Utah, USA</span></button>
-            <button class="badge" data-vid="FZonA5FEk7g" data-cap="URC 2024: System Acceptance Review video"><b>URC 2024 ▶</b><span>University Rover Challenge · Utah, USA</span></button>
-            <button class="badge" data-vid="7KJkFlr9dOE" data-cap="ARC 2024: Video Progress Report"><b>ARC 2024 ▶</b><span>Anatolian Rover Challenge · Türkiye</span></button>
-            <button class="badge" data-vid="3eYvMLVfvAg" data-cap="TEKNOFEST 2024: mobility and capability video"><b>TEKNOFEST 2024 ▶</b><span>Technology Festival Competitions · Türkiye</span></button>
-            <button class="badge active" data-vid="Ll1z8hPl3GY" data-cap="ERC 2024: on-site video delivery"><b>ERC 2024 ▶</b><span>European Rover Challenge · 3rd in Presentation Task</span></button>
+            <button class="badge" data-vid="9LgpOI0dxmw" data-cap="URC 2023: System Acceptance Review video"><b>URC 2023</b><span>University Rover Challenge · Utah, USA</span></button>
+            <button class="badge" data-vid="FZonA5FEk7g" data-cap="URC 2024: System Acceptance Review video"><b>URC 2024</b><span>University Rover Challenge · Utah, USA</span></button>
+            <button class="badge" data-vid="7KJkFlr9dOE" data-cap="ARC 2024: Video Progress Report"><b>ARC 2024</b><span>Anatolian Rover Challenge · Türkiye</span></button>
+            <button class="badge" data-vid="3eYvMLVfvAg" data-cap="TEKNOFEST 2024: mobility and capability video"><b>TEKNOFEST 2024</b><span>Technology Festival Competitions · Türkiye</span></button>
+            <button class="badge active" data-vid="Ll1z8hPl3GY" data-cap="ERC 2024: on-site video delivery"><b>ERC 2024</b><span>European Rover Challenge · 3rd in Presentation Task</span></button>
           </div>
           <p class="hint">Click a competition to watch the team's video.</p>
         </div>
         <figure class="photo hero-photo">
-          <a href="img/rover-erc2024.webp" target="_blank"><img src="img/rover-erc2024.webp" alt="OzU Rover ARES-II on the field at the European Rover Challenge 2024" loading="lazy"></a>
+          <a href="img/rover-erc2024.webp" data-lightbox><img src="img/rover-erc2024.webp" alt="OzU Rover ARES-II on the field at the European Rover Challenge 2024" loading="lazy"></a>
           <figcaption>ARES-II on the field at ERC 2024</figcaption>
         </figure>
       </div>
@@ -282,15 +292,15 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
       </div>
       <div class="gallery">
         <figure class="photo">
-          <a href="img/rover-ares2-arm.webp" target="_blank"><img src="img/rover-ares2-arm.webp" alt="ARES-II with its six-DOF robotic arm" loading="lazy"></a>
+          <a href="img/rover-ares2-arm.webp" data-lightbox><img src="img/rover-ares2-arm.webp" alt="ARES-II with its six-DOF robotic arm" loading="lazy"></a>
           <figcaption>ARES-II with the six-DOF arm</figcaption>
         </figure>
         <figure class="photo">
-          <a href="img/rover-team-2024.webp" target="_blank"><img src="img/rover-team-2024.webp" alt="OzU Rover Team 2024 with the rover" loading="lazy"></a>
+          <a href="img/rover-team-2024.webp" data-lightbox><img src="img/rover-team-2024.webp" alt="OzU Rover Team 2024 with the rover" loading="lazy"></a>
           <figcaption>OzU Rover Team, 2024</figcaption>
         </figure>
         <figure class="photo light">
-          <a href="img/rover-topology.webp" target="_blank"><img src="img/rover-topology.webp" alt="Topology-optimized rover chassis plate" loading="lazy" style="object-fit:contain"></a>
+          <a href="img/rover-topology.webp" data-lightbox><img src="img/rover-topology.webp" alt="Topology-optimized rover chassis plate" loading="lazy" style="object-fit:contain"></a>
           <figcaption>Topology-optimized chassis plate</figcaption>
         </figure>
       </div>
@@ -414,6 +424,13 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
   </div>
 </footer>
 
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Image viewer" hidden>
+  <button class="x" aria-label="Close">✕</button>
+  <button class="prev" aria-label="Previous image">‹</button>
+  <figure><img alt=""><figcaption></figcaption></figure>
+  <button class="next" aria-label="Next image">›</button>
+</div>
+
 <script>
 // theme toggle
 (function(){
@@ -426,6 +443,29 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
     try{localStorage.setItem('theme',next);}catch(e){}
   });
   document.getElementById('yr').textContent=new Date().getFullYear();
+})();
+
+// lightbox: open images in-page instead of a new tab
+(function(){
+  var lb=document.getElementById('lb'), img=lb.querySelector('img'), cap=lb.querySelector('figcaption');
+  var links=[].slice.call(document.querySelectorAll('a[data-lightbox]')), i=0, last=null;
+  function show(n){
+    i=(n+links.length)%links.length; var a=links[i], t=a.querySelector('img');
+    img.src=a.getAttribute('href'); img.alt=t?t.alt:'';
+    var fc=a.closest('figure')&&a.closest('figure').querySelector('figcaption');
+    cap.textContent=fc?fc.textContent:(t?t.alt:'');
+  }
+  function open(n){ last=document.activeElement; show(n); lb.hidden=false; lb.classList.add('open'); document.body.style.overflow='hidden'; lb.querySelector('.x').focus(); }
+  function close(){ lb.classList.remove('open'); lb.hidden=true; document.body.style.overflow=''; img.src=''; if(last) last.focus(); }
+  links.forEach(function(a,n){ a.addEventListener('click',function(e){ e.preventDefault(); open(n); }); });
+  lb.querySelector('.x').addEventListener('click',close);
+  lb.querySelector('.prev').addEventListener('click',function(){show(i-1)});
+  lb.querySelector('.next').addEventListener('click',function(){show(i+1)});
+  lb.addEventListener('click',function(e){ if(e.target===lb) close(); });
+  document.addEventListener('keydown',function(e){
+    if(!lb.classList.contains('open')) return;
+    if(e.key==='Escape') close(); else if(e.key==='ArrowLeft') show(i-1); else if(e.key==='ArrowRight') show(i+1);
+  });
 })();
 
 // rover competition video switcher (loads YouTube only on click)
