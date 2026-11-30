@@ -196,12 +196,14 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
     <div class="grid">
       <article class="card wide">
         <div class="media tall">
-          <a href="img/gyroid-temperature.webp" target="_blank"><img src="img/gyroid-temperature.webp" alt="Temperature field through the gyroid clay cladding, wall and room" loading="lazy"></a>
+          <a href="img/gyroid-brick-side.webp" target="_blank"><img src="img/gyroid-brick-side.webp" alt="3D-printed gyroid clay brick, side view" loading="lazy" style="object-fit:cover"></a>
+          <a href="img/gyroid-brick-top.webp" target="_blank"><img src="img/gyroid-brick-top.webp" alt="3D-printed gyroid clay brick, top view showing the lattice" loading="lazy" style="object-fit:cover"></a>
           <a class="narrow" href="img/gyroid-velocity.webp" target="_blank"><img src="img/gyroid-velocity.webp" alt="Buoyancy-driven air velocity inside the gyroid channels" loading="lazy"></a>
         </div>
         <span class="tool mono">STAR-CCM+ · MATLAB/Simscape · Ongoing (2026)</span>
-        <h3>Sun-Heated Gyroid Clay Wall Cladding</h3>
-        <p>Conjugate heat transfer CFD of a ventilated 3D-printed gyroid clay façade layer, where the airflow is driven by buoyancy alone. Includes a GCI mesh-convergence study, comparisons with a bare wall and with solid layers of the same volume, a calibrated 1D reduced model that scales results from a single brick to a full storey, and a daily-cycle Simscape model for four façade orientations. On a hot design day, the ventilated layer cuts the heat reaching the room by about 48% compared with a bare wall.</p>
+        <h3>Sun-Heated 3D-Printed Gyroid Clay Façade Cladding</h3>
+        <p>Conjugate heat transfer CFD of 3D-printed gyroid clay bricks placed in front of an existing wall. Air rises through the lattice by buoyancy alone, with no fan. The model uses the printed G-code geometry and includes radiation in the pores. Mesh independence was checked with GCI (±0.5% on heat into the room). 1D and Simscape models calibrated on the CFD scale the results to storey height and through the day, and both passed blind tests against 10-brick CFD runs.</p>
+        <p style="margin-top:8px">With air openings every 0.2 m, the ventilated gyroid layer lets 44% less heat into the room than a bare wall at the hottest hour, and 33% less over a hot day. At peak hour a plain clay cavity performs just as well. Over the whole day, a gyroid with larger 55 mm cells outperforms the cavity.</p>
       </article>
       <article class="card wide">
         <div class="video">
@@ -211,10 +213,17 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
         <h3>Active Aerodynamics of a Formula Student Rear Wing</h3>
         <p>Transient overset-mesh simulations of a multi-element rear wing with the k–ω SST model, comparing conventional flap rotation with an inverted-flap configuration. Covers prescribed flap motion, pressure–velocity coupling, numerical schemes, force monitoring and parallel runs, plus analysis of lift, drag and wake evolution.</p>
       </article>
-      <article class="card">
+      <article class="card wide">
+        <div class="video" style="margin-bottom:0;border-radius:14px 14px 0 0">
+          <iframe src="https://www.youtube-nocookie.com/embed/-41aT91R-9E?rel=0" title="Custom clay 3D printer: bachelor's thesis video" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+        </div>
+        <div class="media tall" style="margin-top:0;border-radius:0">
+          <a href="img/clay-nozzle-150rpm.webp" target="_blank"><img src="img/clay-nozzle-150rpm.webp" alt="Animated axial velocity of clay flow through the screw extruder nozzle at 150 rpm" loading="lazy"></a>
+          <a href="img/clay-nozzle-angled.webp" target="_blank"><img src="img/clay-nozzle-angled.webp" alt="Clay velocity field in the angled-inlet extruder design at 250 rpm" loading="lazy"></a>
+        </div>
         <span class="tool mono">STAR-CCM+ · MATLAB</span>
         <h3>Custom Clay Extruder for 3D Printing (Bachelor's Thesis)</h3>
-        <p>Non-Newtonian CFD using Herschel–Bulkley rheology to study clay flow and nozzle geometries. I also worked on screw, nozzle and pump design, manufacturing and experimental testing.</p>
+        <p>Transient non-Newtonian CFD of clay flowing through a screw-driven extruder nozzle, using Herschel–Bulkley rheology. I compared screw speeds (0, 50, 150 and 250 rpm) and inlet geometries using velocity and vorticity fields. I also worked on the screw, nozzle and pump design, MATLAB analyses, manufacturing and experimental testing of the extruder. Video: our thesis clay 3D printer. Images: axial velocity at 150 rpm (left) and the angled-inlet design at 250 rpm (right).</p>
       </article>
       <article class="card">
         <div class="media">
@@ -234,7 +243,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
         <h3>Toroidal vs. Conventional Propellers</h3>
         <p>Two- and three-bladed toroidal and conventional propellers compared at equal lift and equal planform.</p>
       </article>
-      <article class="card wide">
+      <article class="card">
         <span class="tool mono">ANSYS Icepak</span>
         <h3>Thermal Management &amp; Room Airflow Studies</h3>
         <p>Fin optimization and HVAC inlet–outlet configurations, including a thermal comfort assessment per ASHRAE 55.</p>
