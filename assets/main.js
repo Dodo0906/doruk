@@ -103,7 +103,10 @@
       ctx.strokeStyle='rgba('+col+','+a.toFixed(3)+')';
       ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(nx,ny);ctx.stroke();
       p.x=nx;p.y=ny;p.age++;
-      if(p.x>W+10||p.age>p.life||Math.hypot(p.x-cx,p.y-cy)<R)parts[i]=spawn(false);
+      // left the screen: re-enter upstream; died of old age or hit the body: reappear anywhere,
+      // so particle density stays even across the whole width (they fade in via age)
+      if(p.x>W+10||p.y<-10||p.y>H+10)parts[i]=spawn(false);
+      else if(p.age>p.life||Math.hypot(p.x-cx,p.y-cy)<R)parts[i]=spawn(true);
     }
     // cylinder outline
     ctx.strokeStyle='rgba('+col+',0.35)';ctx.lineWidth=1;
