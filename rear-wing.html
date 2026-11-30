@@ -36,17 +36,31 @@
     <a class="back" href="projects.html">← All projects</a>
     <div class="eyebrow mono" style="font-size:13px">OpenFOAM</div>
     <h1>Active Aerodynamics of a Formula Student Rear Wing</h1>
-    <p class="lede">Transient overset-mesh OpenFOAM simulations of a multi-element rear wing with a moving flap.</p>
+    <p class="lede">A Formula Student rear wing with an active flap: what happens to lift, drag and the wake while the flap moves?</p>
+    <dl class="facts">
+      <div><dt>Tools</dt><dd>OpenFOAM, overset mesh</dd></div>
+      <div><dt>Turbulence model</dt><dd>k–ω SST</dd></div>
+      <div><dt>Type</dt><dd>Transient, moving flap</dd></div>
+    </dl>
   </div>
 </header>
 
-<main class="wrap detail">
-<article class="card">
-        <div class="video">
-          <iframe src="https://www.youtube-nocookie.com/embed/DlOi-JV1On8?rel=0" title="Formula Student rear wing overset mesh motion" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-        </div>
-        <p>Transient overset-mesh simulations of a multi-element rear wing with the k–ω SST model, comparing conventional flap rotation with an inverted-flap configuration. Covers prescribed flap motion, pressure–velocity coupling, numerical schemes, force monitoring and parallel runs, plus analysis of lift, drag and wake evolution.</p>
-      </article>
+<main class="wrap detail prose">
+
+  <section>
+    <div class="video-embed"><iframe src="https://www.youtube-nocookie.com/embed/DlOi-JV1On8?rel=0" title="Formula Student rear wing overset mesh motion" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+  </section>
+
+  <section>
+    <h2>What I did</h2>
+    <ul>
+      <li>Set up transient simulations of a multi-element rear wing using overset meshes, so the flap can rotate during the run.</li>
+      <li>Compared conventional flap rotation with an inverted-flap configuration.</li>
+      <li>Configured the prescribed flap motion, pressure–velocity coupling, numerical schemes, force monitoring and parallel execution.</li>
+      <li>Analysed lift, drag and wake evolution, as well as the limits of the initialization and the motion interpolation.</li>
+    </ul>
+  </section>
+
   <div class="next-links"><a class="btn" href="projects.html">All projects</a><a class="btn" href="cv.html">CV</a></div>
 </main>
 
