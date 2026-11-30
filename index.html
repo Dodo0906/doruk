@@ -88,6 +88,21 @@ h2::after{content:"";flex:1;height:1px;background:var(--line)}
 .card h3{font-size:16px;font-weight:600;margin:6px 0 8px;letter-spacing:-.01em;line-height:1.35}
 .card p{font-size:14.5px;color:var(--muted)}
 .card.wide{grid-column:1/-1}
+.media{margin:-20px -20px 16px;border-bottom:1px solid var(--line);background:#fff;border-radius:14px 14px 0 0;overflow:hidden;display:flex;gap:1px}
+.media a{display:block;flex:1;min-width:0;background:#fff}
+.media img{display:block;width:100%;height:240px;object-fit:contain;background:#fff}
+.media.tall img{height:300px}
+.media a.narrow{flex:0 0 28%}
+.video{position:relative;aspect-ratio:16/9;margin:-20px -20px 16px;border-radius:14px 14px 0 0;overflow:hidden;background:#000}
+.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+@media (max-width:640px){.media img,.media.tall img{height:200px}}
+.badges{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:14px 0 4px}
+.badge{border:1px solid var(--line);border-radius:10px;padding:8px 12px;background:var(--bg)}
+.badge b{display:block;font-size:14px}
+.badge span{font-size:12px;color:var(--muted)}
+.rover{display:grid;grid-template-columns:1.1fr 1fr;gap:20px;align-items:start}
+.rover .media{margin:0;border-radius:12px;border:1px solid var(--line)}
+@media (max-width:760px){.rover{grid-template-columns:1fr}}
 
 .skills{display:grid;gap:14px}
 .skill-row{display:grid;grid-template-columns:170px 1fr;gap:20px;align-items:start}
@@ -113,6 +128,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
     <div class="links">
       <a href="#about">About</a>
       <a href="#projects">Projects</a>
+      <a href="#rover">Rover</a>
       <a href="#experience">Experience</a>
       <a href="#education">Education</a>
       <a href="#contact">Contact</a>
@@ -154,11 +170,18 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
     <h2>Selected CFD &amp; Academic Projects</h2>
     <div class="grid">
       <article class="card wide">
+        <div class="media tall">
+          <a href="img/gyroid-temperature.webp" target="_blank"><img src="img/gyroid-temperature.webp" alt="Temperature field through the gyroid clay cladding, wall and room" loading="lazy"></a>
+          <a class="narrow" href="img/gyroid-velocity.webp" target="_blank"><img src="img/gyroid-velocity.webp" alt="Buoyancy-driven air velocity inside the gyroid channels" loading="lazy"></a>
+        </div>
         <span class="tool mono">STAR-CCM+ · MATLAB/Simscape · Ongoing (2026)</span>
         <h3>Sun-Heated Gyroid Clay Wall Cladding</h3>
         <p>Conjugate heat transfer CFD of a ventilated 3D-printed gyroid clay façade layer, where the airflow is driven by buoyancy alone. Includes a GCI mesh-convergence study, comparisons with a bare wall and with solid layers of the same volume, a calibrated 1D reduced model that scales results from a single brick to a full storey, and a daily-cycle Simscape model for four façade orientations. On a hot design day, the ventilated layer cuts the heat reaching the room by about 48% compared with a bare wall.</p>
       </article>
       <article class="card wide">
+        <div class="video">
+          <iframe src="https://www.youtube-nocookie.com/embed/DlOi-JV1On8?rel=0" title="Formula Student rear wing overset mesh motion" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+        </div>
         <span class="tool mono">OpenFOAM</span>
         <h3>Active Aerodynamics of a Formula Student Rear Wing</h3>
         <p>Transient overset-mesh simulations of a multi-element rear wing with the k–ω SST model, comparing conventional flap rotation with an inverted-flap configuration. Covers prescribed flap motion, pressure–velocity coupling, numerical schemes, force monitoring and parallel runs, plus analysis of lift, drag and wake evolution.</p>
@@ -169,6 +192,9 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
         <p>Non-Newtonian CFD using Herschel–Bulkley rheology to study clay flow and nozzle geometries. I also worked on screw, nozzle and pump design, manufacturing and experimental testing.</p>
       </article>
       <article class="card">
+        <div class="media">
+          <a href="img/faith-streamlines.webp" target="_blank"><img src="img/faith-streamlines.webp" alt="Streamlines over the FAITH hill showing 3D separation and wake" loading="lazy"></a>
+        </div>
         <span class="tool mono">STAR-CCM+</span>
         <h3>Turbulence Model Benchmarking: NASA FAITH Hill</h3>
         <p>Compared k–ω SST, Reynolds stress and LES predictions of 3D separated flow against NASA PIV data on a 1.6M-cell mesh. Grid resolution turned out to be the main limit on near-wall accuracy.</p>
@@ -191,6 +217,28 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
     </div>
   </section>
 
+  <section id="rover" class="reveal">
+    <h2>Özyeğin University Rover Team</h2>
+    <div class="card">
+      <div class="rover">
+        <div>
+          <span class="tool mono">Mars rover · 2023 – 2024</span>
+          <h3 style="font-size:18px">Project &amp; Mechanical Team Leader</h3>
+          <p>I worked on the team's rovers at four international competitions. I led mechanical design and integration across the team: the chassis, a six-DOF robotic arm with cycloidal gearboxes, the rocker-bogie suspension, and lightweight gyroid-lattice wheels designed in nTop. The work included structural FEA, topology optimization, GD&amp;T drawings, BOMs and budgeting.</p>
+          <div class="badges">
+            <div class="badge"><b>URC 2023</b><span>University Rover Challenge · Utah, USA</span></div>
+            <div class="badge"><b>URC 2024</b><span>University Rover Challenge · Utah, USA</span></div>
+            <div class="badge"><b>TEKNOFEST ARC 2024</b><span>Anatolian Rover Challenge · Türkiye</span></div>
+            <div class="badge"><b>ERC 2024</b><span>European Rover Challenge · 3rd in Presentation Task</span></div>
+          </div>
+        </div>
+        <div class="media">
+          <a href="img/rover-topology.webp" target="_blank"><img src="img/rover-topology.webp" alt="Topology-optimized rover chassis plate" loading="lazy"></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section id="experience" class="reveal">
     <h2>Research &amp; Engineering Experience</h2>
     <div class="item">
@@ -200,8 +248,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
         <div class="sub">Özyeğin University Rover Team · Istanbul</div>
         <ul>
           <li>Led mechanical design and cross-team integration, including budgets, requirements, risk assessments, GD&amp;T and BOMs.</li>
-          <li>Worked on the rover chassis and a six-DOF robotic arm using structural FEA and topology optimization. The team placed 3rd in the ERC 2024 Presentation Task.</li>
-          <li>Led the cycloidal gear-driven arm and rocker-bogie mechanism and designed gyroid lattice wheels in nTop.</li>
+          <li>Competed at URC 2023, URC 2024, TEKNOFEST ARC 2024 and ERC 2024 (<a href="#rover">see above</a>).</li>
           <li>Co-authored a paper on modular robotic platforms submitted to IAC 2024. AIDAA Student Challenge finalist.</li>
         </ul>
       </div>
