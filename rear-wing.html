@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Active Aerodynamics of a Formula Student Rear Wing · Doruk Fetin Çelik</title>
-<meta name="description" content="Transient overset-mesh OpenFOAM simulations of a multi-element rear wing with a moving flap.">
+<meta name="description" content="Transient overset-mesh OpenFOAM simulations comparing a conventional DRS and an inverted &quot;Macarena&quot; flap on a Formula Student rear wing.">
 <meta property="og:title" content="Active Aerodynamics of a Formula Student Rear Wing · Doruk Fetin Çelik">
-<meta property="og:description" content="Transient overset-mesh OpenFOAM simulations of a multi-element rear wing with a moving flap.">
+<meta property="og:description" content="Transient overset-mesh OpenFOAM simulations comparing a conventional DRS and an inverted &quot;Macarena&quot; flap on a Formula Student rear wing.">
 <meta property="og:url" content="https://doruk.cfd/rear-wing">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -34,13 +34,14 @@
 <header class="page-head">
   <div class="wrap">
     <a class="back" href="projects.html">← All projects</a>
-    <div class="eyebrow mono" style="font-size:13px">OpenFOAM</div>
+    <div class="eyebrow mono" style="font-size:13px">OpenFOAM v2406 · Ansys Meshing · TUM, Summer 2026</div>
     <h1>Active Aerodynamics of a Formula Student Rear Wing</h1>
-    <p class="lede">A Formula Student rear wing with an active flap: what happens to lift, drag and the wake while the flap moves?</p>
+    <p class="lede">Active aero cuts drag on the straights and restores downforce in corners. We compared a conventional DRS against the inverted "Macarena" flap that Formula 1 introduced this season, and followed the flow through the whole flap motion, not just the open and closed end states.</p>
     <dl class="facts">
-      <div><dt>Tools</dt><dd>OpenFOAM, overset mesh</dd></div>
-      <div><dt>Turbulence model</dt><dd>k–ω SST</dd></div>
-      <div><dt>Type</dt><dd>Transient, moving flap</dd></div>
+      <div><dt>Team</dt><dd>Doruk Fetin Çelik, Batuhan Yılmaz</dd></div>
+      <div><dt>Course</dt><dd>Simulation of Thermofluids with Open Source Tools, TUM</dd></div>
+      <div><dt>Tools</dt><dd>OpenFOAM v2406, Ansys Meshing</dd></div>
+      <div><dt>Model</dt><dd>2D, transient, k–ω SST, 20 m/s</dd></div>
     </dl>
   </div>
 </header>
@@ -48,16 +49,72 @@
 <main class="wrap detail prose">
 
   <section>
-    <div class="video-embed"><iframe src="https://www.youtube-nocookie.com/embed/DlOi-JV1On8?rel=0" title="Formula Student rear wing overset mesh motion" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+    <div class="vtabs" role="tablist">
+      <button class="vtab active" data-vid="TQ5lbD46EJQ">Conventional DRS</button>
+      <button class="vtab" data-vid="H9ojytnRDQM">"Macarena" DRS</button>
+      <button class="vtab" data-vid="DlOi-JV1On8">Overset mesh motion</button>
+    </div>
+    <div class="video-embed" id="vtabPlayer"><iframe src="https://www.youtube-nocookie.com/embed/TQ5lbD46EJQ?rel=0" title="Rear wing transient simulation" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
   </section>
 
   <section>
-    <h2>What I did</h2>
+    <h2>Two ways to open the wing</h2>
     <ul>
-      <li>Set up transient simulations of a multi-element rear wing using overset meshes, so the flap can rotate during the run.</li>
-      <li>Compared conventional flap rotation with an inverted-flap configuration.</li>
-      <li>Configured the prescribed flap motion, pressure–velocity coupling, numerical schemes, force monitoring and parallel execution.</li>
-      <li>Analysed lift, drag and wake evolution, as well as the limits of the initialization and the motion interpolation.</li>
+      <li><b>Conventional DRS:</b> both flaps rotate clockwise about their trailing edges, flap 1 by −28.2° and flap 2 by −66.5°.</li>
+      <li><b>"Macarena":</b> flap 1 rotates as before, but flap 2 rotates +114° into an inverted, aircraft-wing position.</li>
+    </ul>
+    <p>The angles were chosen for the smallest frontal area. The question was whether the inverted flap cuts drag further, and whether it removes too much downforce, which the rear tyres need for traction.</p>
+  </section>
+
+  <section>
+    <h2>Mesh and setup</h2>
+    <ul>
+      <li><b>Overset mesh:</b> a background mesh with the fixed main element, plus one overset region per flap. The solver blanks overlapping cells and interpolates between the grids every step. We tried dynamic mesh and AMI first, but the large flap rotation and the tight flap gaps ruled both out.</li>
+      <li>Unstructured triangular mesh from Ansys, 5 inflation layers at y+ ≈ 50 with wall functions to keep the time step practical. The domain extends 6c upstream, 20c downstream and 8c above and below, with a wake refinement region.</li>
+      <li>k–ω SST, 20 m/s inlet (a typical Formula Student speed), 4% turbulence intensity. Flap motion was prescribed with <code>tabulated6DoFMotion</code>.</li>
+      <li>Overset-specific settings: the PBiCGStab solver for the non-symmetric pressure matrix, more PIMPLE correctors for the inter-grid data transfer, inverse-distance interpolation, adaptive time stepping and Scotch decomposition on 6 cores. Each case took about a day.</li>
+    </ul>
+    <div class="figs">
+      <figure class="photo"><a href="img/wing-overset-flap.webp" data-lightbox><img src="img/wing-overset-flap.webp" alt="Overset region around a flap" loading="lazy"></a><figcaption>Overset region around a flap</figcaption></figure>
+      <figure class="photo"><a href="img/wing-background-mesh.webp" data-lightbox><img src="img/wing-background-mesh.webp" alt="Background mesh with refinement for the overset regions" loading="lazy"></a><figcaption>Background mesh with refinement for the overset regions</figcaption></figure>
+    </div>
+  </section>
+
+  <section>
+    <h2>Results</h2>
+    <div class="figs">
+      <figure class="photo"><a href="img/wing-drs-closed.webp" data-lightbox><img src="img/wing-drs-closed.webp" alt="Conventional DRS: velocity, wing closed" loading="lazy"></a><figcaption>Conventional DRS: velocity, wing closed</figcaption></figure>
+      <figure class="photo"><a href="img/wing-drs-open.webp" data-lightbox><img src="img/wing-drs-open.webp" alt="Conventional DRS: velocity, wing open" loading="lazy"></a><figcaption>Conventional DRS: velocity, wing open</figcaption></figure>
+      <figure class="photo"><a href="img/wing-mac-closed.webp" data-lightbox><img src="img/wing-mac-closed.webp" alt="&quot;Macarena&quot;: velocity, wing closed" loading="lazy"></a><figcaption>"Macarena": velocity, wing closed</figcaption></figure>
+      <figure class="photo"><a href="img/wing-mac-open.webp" data-lightbox><img src="img/wing-mac-open.webp" alt="&quot;Macarena&quot;: velocity, inverted flap open" loading="lazy"></a><figcaption>"Macarena": velocity, inverted flap open</figcaption></figure>
+    </div>
+    <table class="data">
+      <thead><tr><th></th><td>Conventional</td><td>"Macarena"</td></tr></thead>
+      <tbody>
+        <tr><th>C<sub>l</sub>, closed (t = 0.2 s)</th><td>3.164</td><td>3.104</td></tr>
+        <tr><th>C<sub>l</sub>, open (t = 0.95 s)</th><td>0.975</td><td>0.760</td></tr>
+        <tr><th>C<sub>d</sub>, closed (t = 0.2 s)</th><td>0.263</td><td>0.250</td></tr>
+        <tr><th>C<sub>d</sub>, open (t = 0.95 s)</th><td>0.058</td><td>0.061</td></tr>
+      </tbody>
+    </table>
+    <ul>
+      <li>Both systems cut drag by about 77%. The conventional DRS ends slightly lower, so at Formula Student speeds the inverted flap brings no drag benefit. At Formula 1 speeds the Reynolds number is 3–4 times higher, and the result may differ.</li>
+      <li>The open "Macarena" wing keeps 22% less downforce than the conventional one. The lift from the inverted flap is offset by downforce from flap 1, so rear grip is not put at risk.</li>
+      <li>While closing, the "Macarena" wing passes through a high-drag phase, which could help under braking.</li>
+      <li>The main element shows negative drag when the wing is closed. This is typical of multi-element wings: the flaps raise the circulation on the main element, which also produces most of the downforce.</li>
+    </ul>
+    <div class="figs">
+      <figure class="photo"><a href="img/wing-drs-cd.webp" data-lightbox><img src="img/wing-drs-cd.webp" alt="Drag coefficient over time, conventional DRS" loading="lazy"></a><figcaption>Drag coefficient over time, conventional DRS</figcaption></figure>
+      <figure class="photo"><a href="img/wing-mac-cd.webp" data-lightbox><img src="img/wing-mac-cd.webp" alt="Drag coefficient over time, &quot;Macarena&quot;" loading="lazy"></a><figcaption>Drag coefficient over time, "Macarena"</figcaption></figure>
+    </div>
+  </section>
+
+  <section>
+    <h2>What went wrong, and why</h2>
+    <ul>
+      <li><b>Pre-rotation mesh creep:</b> <code>tabulated6DoFMotion</code> fits a cubic spline through the control points, so the flaps start moving before t = 0.3 s, by different amounts in the two cases. This explains why drag differs before the rotation was supposed to start. At t = 0.2 s, the difference is only 4.9%.</li>
+      <li><b>No flow initialization:</b> potentialFoam needs a symmetric solver and crashed on the overset settings, so both runs started from a uniform 20 m/s field. This caused pressure spikes in the first 0.3 s.</li>
+      <li>A mesh convergence study was not possible within the time budget. Refining the background mesh to match the overset cells pushed y+ below 30 at the walls.</li>
     </ul>
   </section>
 

@@ -114,3 +114,14 @@
   if(reduce){for(var k=0;k<160;k++)step();}else requestAnimationFrame(step);
   var t;window.addEventListener('resize',function(){clearTimeout(t);t=setTimeout(resize,150)});
 })();
+
+// video tabs on project pages
+(function(){
+  var p=document.getElementById('vtabPlayer'); if(!p) return;
+  document.querySelectorAll('.vtab').forEach(function(b){
+    b.addEventListener('click',function(){
+      document.querySelectorAll('.vtab').forEach(function(x){x.classList.remove('active')}); b.classList.add('active');
+      p.querySelector('iframe').src='https://www.youtube-nocookie.com/embed/'+b.dataset.vid+'?rel=0';
+    });
+  });
+})();

@@ -187,3 +187,9 @@ table.data{border-collapse:collapse;margin-top:14px;font-size:14px;width:100%;ma
 table.data th,table.data td{border:1px solid var(--line);padding:8px 10px;text-align:center;font-variant-numeric:tabular-nums}
 table.data th{text-align:left;font-weight:500;color:var(--muted);white-space:nowrap}
 .detail.prose{padding-bottom:72px}
+.vtabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.vtab{font:inherit;font-size:14px;padding:7px 12px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--text);cursor:pointer}
+.vtab:hover{border-color:var(--accent)}
+.vtab.active{border-color:var(--accent);background:var(--accent-soft);color:var(--accent)}
+.prose code{font-family:"JetBrains Mono",monospace;font-size:.88em;background:var(--accent-soft);padding:1px 5px;border-radius:4px}
+.plist{align-items:start}
