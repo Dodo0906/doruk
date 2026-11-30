@@ -78,6 +78,9 @@ h2::after{content:"";flex:1;height:1px;background:var(--line)}
 @media (max-width:640px){.item{grid-template-columns:1fr;gap:4px}}
 
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.courses{margin-top:12px;display:grid;gap:12px}
+.course-group .chips{margin-top:6px}
+.cg-label{font-size:11.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
 .chip{font-size:12px;padding:3px 9px;border-radius:999px;background:var(--accent-soft);color:var(--accent);font-weight:500}
 
 .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
@@ -314,8 +317,19 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
       <div>
         <h3>Technical University of Munich (TUM)</h3>
         <div class="sub">M.Sc. Mechanical Engineering · Merit-Based Tuition Fee Waiver</div>
-        <div class="chips">
-          <span class="chip">Thermofluids w/ Open Source Tools</span><span class="chip">Gas Dynamics</span><span class="chip">Aircraft Aerodynamics I &amp; II</span><span class="chip">Flight Propulsion &amp; Gas Turbines</span><span class="chip">Aeroelasticity</span>
+        <div class="courses">
+          <div class="course-group">
+            <div class="cg-label mono">CFD &amp; Thermofluids</div>
+            <div class="chips"><span class="chip">Applied CFD</span><span class="chip">Simulation of Thermofluids with Open Source Tools</span><span class="chip">Gas Dynamics</span><span class="chip">Fluid-Mechanical Computational Methods in Aero Engines</span></div>
+          </div>
+          <div class="course-group">
+            <div class="cg-label mono">Aerospace &amp; Propulsion</div>
+            <div class="chips"><span class="chip">Aerodynamics of Aircraft 1</span><span class="chip">Aerodynamics of Aircraft 2</span><span class="chip">Aeroelasticity</span><span class="chip">Flight Propulsion 1 &amp; Gas Turbines</span><span class="chip">Turbomachinery</span><span class="chip">Methods &amp; Tools for Designing Flight Engines</span></div>
+          </div>
+          <div class="course-group">
+            <div class="cg-label mono">Design &amp; Other</div>
+            <div class="chips"><span class="chip">Methods of Product Development</span><span class="chip">German A1</span></div>
+          </div>
         </div>
       </div>
     </div>
@@ -324,8 +338,15 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
       <div>
         <h3>Özyeğin University</h3>
         <div class="sub">B.Sc. Mechanical Engineering, Energy Technologies · GPA 3.51/4.00 · Ranked 1st in cohort · High Honor</div>
-        <div class="chips">
-          <span class="chip">Advanced Fluid Mechanics</span><span class="chip">Turbulence Modeling</span><span class="chip">CFD</span><span class="chip">Advanced Heat Transfer</span><span class="chip">Thermal System Design</span>
+        <div class="courses">
+          <div class="course-group">
+            <div class="cg-label mono">Fluids &amp; Energy</div>
+            <div class="chips"><span class="chip">Advanced Fluid Mechanics</span><span class="chip">Turbulence Modeling</span><span class="chip">Computational Fluid Dynamics</span><span class="chip">Advanced Heat Transfer</span><span class="chip">Thermal System Design</span></div>
+          </div>
+          <div class="course-group">
+            <div class="cg-label mono">Business</div>
+            <div class="chips"><span class="chip">Corporate Finance</span><span class="chip">Operations Management</span><span class="chip">Financial Accounting</span></div>
+          </div>
         </div>
       </div>
     </div>
