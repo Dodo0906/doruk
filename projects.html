@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Projects · Doruk Fetin Çelik</title>
+<meta name="description" content="CFD, aerodynamics and thermofluids projects by Doruk Fetin Çelik.">
+<meta property="og:title" content="Projects · Doruk Fetin Çelik">
+<meta property="og:description" content="CFD, aerodynamics and thermofluids projects by Doruk Fetin Çelik.">
+<meta property="og:url" content="https://doruk.cfd/projects">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="brand" href="./">doruk<span style="color:var(--accent)">.cfd</span></a>
+    <div class="links">
+      <a href="projects.html" aria-current="page">Projects</a>
+      <a href="rover.html">Rover team</a>
+      <a href="cv.html">CV</a>
+      <button class="theme-btn" id="themeBtn" aria-label="Toggle dark mode" title="Toggle theme">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<header class="page-head">
+  <div class="wrap">
+    <h1>Projects</h1>
+    <p class="lede">CFD, aerodynamics and thermofluids work from TUM, Özyeğin University and side projects.</p>
+  </div>
+</header>
+
+<main class="wrap" style="padding-top:28px;padding-bottom:72px">
+  <div class="plist">
+      <a class="pcard" href="gyroid-cladding.html">
+        <div class="thumb"><img src="img/gyroid-brick-top.webp" alt="" loading="lazy"></div>
+        <div class="body"><span class="tool mono">STAR-CCM+ · MATLAB/Simscape · Ongoing</span><h3>Sun-Heated 3D-Printed Gyroid Clay Façade Cladding</h3><p>Buoyancy-driven ventilation through printed clay lattices: 44% less heat into the room than a bare wall at the hottest hour.</p><span class="more">Details →</span></div>
+      </a>
+      <a class="pcard" href="rear-wing.html">
+        <div class="thumb"><img src="https://i.ytimg.com/vi/DlOi-JV1On8/hqdefault.jpg" alt="" loading="lazy"></div>
+        <div class="body"><span class="tool mono">OpenFOAM</span><h3>Active Aerodynamics of a Formula Student Rear Wing</h3><p>Transient overset-mesh simulations comparing conventional and inverted flap rotation.</p><span class="more">Details →</span></div>
+      </a>
+      <a class="pcard" href="clay-extruder.html">
+        <div class="thumb contain"><img src="img/clay-nozzle-angled.webp" alt="" loading="lazy"></div>
+        <div class="body"><span class="tool mono">STAR-CCM+ · MATLAB · Bachelor's thesis</span><h3>Custom Clay Extruder for 3D Printing</h3><p>Herschel–Bulkley CFD of clay flow at different screw speeds, plus extruder design and testing.</p><span class="more">Details →</span></div>
+      </a>
+      <a class="pcard" href="faith-hill.html">
+        <div class="thumb contain"><img src="img/faith-streamlines.webp" alt="" loading="lazy"></div>
+        <div class="body"><span class="tool mono">STAR-CCM+</span><h3>Turbulence Model Benchmarking: NASA FAITH Hill</h3><p>SST, RSM and LES against NASA PIV data for 3D separation on a 1.6M-cell mesh.</p><span class="more">Details →</span></div>
+      </a>
+      <div class="pcard">
+        <div class="body"><span class="tool mono">STAR-CCM+</span><h3>Mars Helicopter Ingenuity Rotor Analysis</h3><p>Rotor aerodynamic performance under Martian atmospheric conditions.</p></div>
+      </div>
+      <div class="pcard">
+        <div class="body"><span class="tool mono">STAR-CCM+</span><h3>Toroidal vs. Conventional Propellers</h3><p>Two- and three-bladed toroidal and conventional propellers compared at equal lift and equal planform.</p></div>
+      </div>
+      <div class="pcard">
+        <div class="body"><span class="tool mono">ANSYS Icepak</span><h3>Thermal Management &amp; Room Airflow Studies</h3><p>Fin optimization and HVAC inlet–outlet configurations, including a thermal comfort assessment per ASHRAE 55.</p></div>
+      </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="yr"></span> Doruk Fetin Çelik</span>
+    <span class="mono"><a href="mailto:dorukfcelik@gmail.com">Email</a> · <a href="https://linkedin.com/in/fetin" target="_blank" rel="noopener">LinkedIn</a></span>
+  </div>
+</footer>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Image viewer" hidden>
+  <button class="x" aria-label="Close">✕</button>
+  <button class="prev" aria-label="Previous image">‹</button>
+  <figure><img alt=""><figcaption></figcaption></figure>
+  <button class="next" aria-label="Next image">›</button>
+</div>
+
+<script src="assets/main.js"></script>
+</body>
+</html>
