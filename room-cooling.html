@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cooling a Sunlit Lab: Icepak and Simscape · Doruk Fetin Çelik</title>
+<meta name="description" content="Thermal-comfort design for a glazed lab at Özyeğin University: solar load, thermal networks, Icepak airflow and a Simscape fan-coil model.">
+<meta property="og:title" content="Cooling a Sunlit Lab: Icepak and Simscape · Doruk Fetin Çelik">
+<meta property="og:description" content="Thermal-comfort design for a glazed lab at Özyeğin University: solar load, thermal networks, Icepak airflow and a Simscape fan-coil model.">
+<meta property="og:url" content="https://doruk.cfd/room-cooling">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css?v=a179f523">
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="brand" href="./" aria-label="doruk.cfd, home" title="cfd reversed is dfc: Doruk Fetin Çelik">doruk<span class="tld">.<span class="flip" aria-hidden="true">cfd</span></span></a>
+    <div class="links">
+      <a href="projects.html" aria-current="page">Projects</a>
+      <a href="rover.html">Rover team</a>
+      <a href="cv.html">CV</a>
+      <button class="theme-btn" id="themeBtn" aria-label="Toggle dark mode" title="Toggle theme">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<header class="page-head">
+  <div class="wrap">
+    <a class="back" href="projects.html">← All projects</a>
+    <div class="eyebrow mono" style="font-size:13px">ANSYS Icepak · MATLAB/Simscape · ME 324 Design of Thermal Systems, Spring 2024</div>
+    <h1>Cooling a Sunlit Lab: Icepak and Simscape</h1>
+    <p class="lede">The EVATEG lab at Özyeğin University has a large glazed façade that heats up on summer afternoons. We sized the supply air so that the occupied zone stays within the ASHRAE 55 comfort zone, then designed the fan coil to deliver that air.</p>
+    <dl class="facts">
+      <div><dt>Year</dt><dd>2024 (Spring term)</dd></div>
+      <div><dt>Team</dt><dd>Alper Kağan Öksüz, Berk Kalaycıoğlu, Doruk Fetin Çelik</dd></div>
+      <div><dt>Course</dt><dd>ME 324 Design of Thermal Systems, Özyeğin University</dd></div>
+      <div><dt>Tools</dt><dd>ANSYS Icepak, MATLAB/Simscape, SunCalc</dd></div>
+    </dl>
+  </div>
+</header>
+
+<main class="wrap detail prose">
+
+  <section>
+    <h2>Solar load and wall temperatures</h2>
+    <ul>
+      <li>Design moment: 11 June at 16:22 in Istanbul, when SunCalc puts the sun at 45° to the façade. The average irradiance for that hour is 460 W/m².</li>
+      <li>This gives 9.1 kW on the 28 m² of glazing, of which about 65% (5.9 kW) is transmitted into the room, plus 2.3 kW on the lower wall.</li>
+      <li>1D thermal networks for the glass and the wall (32 °C outside, 27 °C inside, h = 20 / 10 W/m²K) give inner surface temperatures of 32.8 °C for the glass and 34.1 °C for the wall. These were set as boundary conditions in Icepak.</li>
+    </ul>
+    <div class="figs">
+      <figure class="photo"><a href="img/evateg-geometry.webp" data-lightbox><img src="img/evateg-geometry.webp" alt="Room model with two supply and two return openings" loading="lazy"></a><figcaption>Room model with two supply and two return openings</figcaption></figure>
+      <figure class="photo"><a href="img/evateg-network.webp" data-lightbox><img src="img/evateg-network.webp" alt="Thermal network for the window" loading="lazy"></a><figcaption>Thermal network for the window</figcaption></figure>
+    </div>
+  </section>
+
+  <section>
+    <h2>Airflow in Icepak</h2>
+    <p>The room was modelled with two supply and two return openings, adiabatic side walls, the transmitted solar load as a 45° source and local mesh refinement around the regions of interest (about 590,000 elements). We ran 2000 iterations per case and checked the occupied zone at 1 m height against ASHRAE 55 (operative temperature and air speed) and the humidity-comfort chart for 0.69 clo summer clothing.</p>
+    <table class="data">
+      <thead><tr><th>Case</th><td>Supply speed (m/s)</td><td>Supply temp. (°C)</td><td>Room mean (°C)</td><td>ASHRAE 55</td></tr></thead>
+      <tbody>
+        <tr><th>1</th><td>0.2</td><td>19</td><td>22.04</td><td>Comfortable</td></tr>
+        <tr><th>2</th><td>0.4</td><td>20</td><td>21.55</td><td>Comfortable</td></tr>
+        <tr><th>3</th><td>0.6</td><td>21</td><td>22.05</td><td>Too cold</td></tr>
+      </tbody>
+    </table>
+    <p>We chose Case 1. The only warm spot is next to the glazing, and most of the mid-plane sits near 23 °C. The solar gain through the windows is the main reason the room needs cooling at all.</p>
+    <div class="figs">
+      <figure class="photo"><a href="img/evateg-mesh.webp" data-lightbox><img src="img/evateg-mesh.webp" alt="Mesh with local refinement blocks" loading="lazy"></a><figcaption>Mesh with local refinement blocks</figcaption></figure>
+      <figure class="photo"><a href="img/evateg-temp-x.webp" data-lightbox><img src="img/evateg-temp-x.webp" alt="Case 1: temperature on a vertical cut through the room" loading="lazy"></a><figcaption>Case 1: temperature on a vertical cut through the room</figcaption></figure>
+      <figure class="photo"><a href="img/evateg-temp-y.webp" data-lightbox><img src="img/evateg-temp-y.webp" alt="Case 1: temperature on a horizontal plane" loading="lazy"></a><figcaption>Case 1: temperature on a horizontal plane</figcaption></figure>
+      <figure class="photo"><a href="img/evateg-tubes.webp" data-lightbox><img src="img/evateg-tubes.webp" alt="Fan-coil exit temperature vs. number of tubes in the flow direction" loading="lazy"></a><figcaption>Fan-coil exit temperature vs. number of tubes in the flow direction</figcaption></figure>
+    </div>
+  </section>
+
+  <section>
+    <h2>Fan coil in Simscape</h2>
+    <p>A Simscape heat-exchanger model sized the fan coil to deliver 19 °C supply air. Four combinations of water inlet temperature (5–15 °C), water and air mass flow, and tube count and length all reached 19 °C. Warmer water needs a larger exchanger but less chiller energy. More tube rows in the flow direction lower the exit temperature steadily, from 21.9 °C with 5 rows to 18.2 °C with 30.</p>
+  </section>
+
+  <div class="next-links"><a class="btn" href="projects.html">All projects</a><a class="btn" href="cv.html">CV</a></div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="yr"></span> Doruk Fetin Çelik</span>
+    <span class="mono"><a href="mailto:dorukfcelik@gmail.com">Email</a> · <a href="https://linkedin.com/in/fetin" target="_blank" rel="noopener">LinkedIn</a></span>
+  </div>
+</footer>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Image viewer" hidden>
+  <button class="x" aria-label="Close">✕</button>
+  <button class="prev" aria-label="Previous image">‹</button>
+  <figure><img alt=""><figcaption></figcaption></figure>
+  <button class="next" aria-label="Next image">›</button>
+</div>
+
+<script src="assets/main.js?v=9e6ad06b"></script>
+</body>
+</html>
