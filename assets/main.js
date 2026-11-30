@@ -125,3 +125,21 @@
     });
   });
 })();
+
+// .cfd <-> dfc (initials): swap the text with a short fade
+(function(){
+  var b=document.querySelector('nav .brand'), f=b&&b.querySelector('.flip');
+  if(!f) return;
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function set(txt,on){
+    var apply=function(){ f.textContent=txt; b.classList.toggle('revealing',on); f.classList.remove('swap'); };
+    if(reduce||f.textContent===txt){ apply(); return; }
+    f.classList.add('swap'); setTimeout(apply,180);
+  }
+  b.addEventListener('mouseenter',function(){set('dfc',true)});
+  b.addEventListener('mouseleave',function(){set('cfd',false)});
+  b.addEventListener('focus',function(){set('dfc',true)});
+  b.addEventListener('blur',function(){set('cfd',false)});
+  if(!document.querySelector('header.hero')||reduce) return;
+  setTimeout(function(){ set('dfc',true); setTimeout(function(){ set('cfd',false); },2400); },1400);
+})();
