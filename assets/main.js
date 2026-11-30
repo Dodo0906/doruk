@@ -137,20 +137,35 @@
   });
 })();
 
-// .cfd <-> dfc (initials): swap the text with a short fade
+// .cfd <-> dfc (initials): c and d swap places along arcs, c over the top, d underneath
 (function(){
   var b=document.querySelector('nav .brand'), f=b&&b.querySelector('.flip');
-  if(!f) return;
+  if(!f||f.children.length!==3) return;
+  var c=f.children[0], d=f.children[2];
   var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  function set(txt,on){
-    var apply=function(){ f.textContent=txt; b.classList.toggle('revealing',on); f.classList.remove('swap'); };
-    if(reduce||f.textContent===txt){ apply(); return; }
-    f.classList.add('swap'); setTimeout(apply,180);
+  var p=0, target=0, raf=null, last=0, DUR=650;
+  function ease(x){return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2}
+  function render(){
+    var D=d.offsetLeft-c.offsetLeft, H=c.offsetHeight*0.55, e=ease(p), lift=Math.sin(Math.PI*e)*H;
+    c.style.transform='translate('+(D*e).toFixed(2)+'px,'+(-lift).toFixed(2)+'px)';
+    d.style.transform='translate('+(-D*e).toFixed(2)+'px,'+lift.toFixed(2)+'px)';
   }
-  b.addEventListener('mouseenter',function(){set('dfc',true)});
-  b.addEventListener('mouseleave',function(){set('cfd',false)});
-  b.addEventListener('focus',function(){set('dfc',true)});
-  b.addEventListener('blur',function(){set('cfd',false)});
+  function tick(now){
+    var dt=last?now-last:16; last=now;
+    var step=dt/DUR;
+    p = target>p ? Math.min(target,p+step) : Math.max(target,p-step);
+    render();
+    if(p!==target) raf=requestAnimationFrame(tick); else {raf=null; last=0;}
+  }
+  function go(to,hint){
+    target=to; b.classList.toggle('revealing',hint);
+    if(reduce){p=to;render();return;}
+    if(!raf) raf=requestAnimationFrame(tick);
+  }
+  b.addEventListener('mouseenter',function(){go(1,true)});
+  b.addEventListener('mouseleave',function(){go(0,false)});
+  b.addEventListener('focus',function(){go(1,true)});
+  b.addEventListener('blur',function(){go(0,false)});
   if(!document.querySelector('header.hero')||reduce) return;
-  setTimeout(function(){ set('dfc',true); setTimeout(function(){ set('cfd',false); },2400); },1400);
+  setTimeout(function(){ go(1,true); setTimeout(function(){ go(0,false); },2600); },1400);
 })();
