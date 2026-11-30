@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sun-Heated 3D-Printed Gyroid Clay Façade Cladding · Doruk Fetin Çelik</title>
+<meta name="description" content="Conjugate heat transfer CFD of a ventilated, 3D-printed gyroid clay façade layer. Ongoing, 2026.">
+<meta property="og:title" content="Sun-Heated 3D-Printed Gyroid Clay Façade Cladding · Doruk Fetin Çelik">
+<meta property="og:description" content="Conjugate heat transfer CFD of a ventilated, 3D-printed gyroid clay façade layer. Ongoing, 2026.">
+<meta property="og:url" content="https://doruk.cfd/gyroid-cladding">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="brand" href="./">doruk<span style="color:var(--accent)">.cfd</span></a>
+    <div class="links">
+      <a href="projects.html" aria-current="page">Projects</a>
+      <a href="rover.html">Rover team</a>
+      <a href="cv.html">CV</a>
+      <button class="theme-btn" id="themeBtn" aria-label="Toggle dark mode" title="Toggle theme">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<header class="page-head">
+  <div class="wrap">
+    <a class="back" href="projects.html">← All projects</a>
+    <div class="eyebrow mono" style="font-size:13px">STAR-CCM+ · MATLAB/Simscape · Ongoing (2026)</div>
+    <h1>Sun-Heated 3D-Printed Gyroid Clay Façade Cladding</h1>
+    <p class="lede">Conjugate heat transfer CFD of a ventilated, 3D-printed gyroid clay façade layer. Ongoing, 2026.</p>
+  </div>
+</header>
+
+<main class="wrap detail">
+<article class="card">
+        <div class="media tall">
+          <a href="img/gyroid-brick-side.webp" data-lightbox><img src="img/gyroid-brick-side.webp" alt="3D-printed gyroid clay brick, side view" loading="lazy" style="object-fit:cover"></a>
+          <a href="img/gyroid-brick-top.webp" data-lightbox><img src="img/gyroid-brick-top.webp" alt="3D-printed gyroid clay brick, top view showing the lattice" loading="lazy" style="object-fit:cover"></a>
+          <a class="narrow" href="img/gyroid-velocity.webp" data-lightbox><img src="img/gyroid-velocity.webp" alt="Buoyancy-driven air velocity inside the gyroid channels" loading="lazy"></a>
+        </div>
+        <p>Conjugate heat transfer CFD of 3D-printed gyroid clay bricks placed in front of an existing wall. Air rises through the lattice by buoyancy alone, with no fan. The model uses the printed G-code geometry and includes radiation in the pores. Mesh independence was checked with GCI (±0.5% on heat into the room). 1D and Simscape models calibrated on the CFD scale the results to storey height and through the day, and both passed blind tests against 10-brick CFD runs.</p>
+        <p style="margin-top:8px">With air openings every 0.2 m, the ventilated gyroid layer lets 44% less heat into the room than a bare wall at the hottest hour, and 33% less over a hot day. At peak hour a plain clay cavity performs just as well. Over the whole day, a gyroid with larger 55 mm cells outperforms the cavity.</p>
+      </article>
+  <div class="next-links"><a class="btn" href="projects.html">All projects</a><a class="btn" href="cv.html">CV</a></div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="yr"></span> Doruk Fetin Çelik</span>
+    <span class="mono"><a href="mailto:dorukfcelik@gmail.com">Email</a> · <a href="https://linkedin.com/in/fetin" target="_blank" rel="noopener">LinkedIn</a></span>
+  </div>
+</footer>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Image viewer" hidden>
+  <button class="x" aria-label="Close">✕</button>
+  <button class="prev" aria-label="Previous image">‹</button>
+  <figure><img alt=""><figcaption></figcaption></figure>
+  <button class="next" aria-label="Next image">›</button>
+</div>
+
+<script src="assets/main.js"></script>
+</body>
+</html>
