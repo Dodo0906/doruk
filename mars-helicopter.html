@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mars Helicopter Ingenuity: Can It Create Enough Lift? · Doruk Fetin Çelik</title>
+<meta name="description" content="STAR-CCM+ simulation of the coaxial Ingenuity rotor in the thin CO2 atmosphere of Mars at 2400 and 3000 rpm.">
+<meta property="og:title" content="Mars Helicopter Ingenuity: Can It Create Enough Lift? · Doruk Fetin Çelik">
+<meta property="og:description" content="STAR-CCM+ simulation of the coaxial Ingenuity rotor in the thin CO2 atmosphere of Mars at 2400 and 3000 rpm.">
+<meta property="og:url" content="https://doruk.cfd/mars-helicopter">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="brand" href="./">doruk<span style="color:var(--accent)">.cfd</span></a>
+    <div class="links">
+      <a href="projects.html" aria-current="page">Projects</a>
+      <a href="rover.html">Rover team</a>
+      <a href="cv.html">CV</a>
+      <button class="theme-btn" id="themeBtn" aria-label="Toggle dark mode" title="Toggle theme">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<header class="page-head">
+  <div class="wrap">
+    <a class="back" href="projects.html">← All projects</a>
+    <div class="eyebrow mono" style="font-size:13px">STAR-CCM+ · ME 396 CFD with Professional Simulation Tools, Jan 2024</div>
+    <h1>Mars Helicopter Ingenuity: Can It Create Enough Lift?</h1>
+    <p class="lede">Mars has about 1% of Earth's air density. We modelled the coaxial, counter-rotating rotor of NASA's Ingenuity helicopter to check whether it makes enough thrust there.</p>
+    <dl class="facts">
+      <div><dt>Year</dt><dd>2024 (Fall 2023/24 term)</dd></div>
+      <div><dt>Team</dt><dd>Berk Kalaycıoğlu, Doruk Fetin Çelik</dd></div>
+      <div><dt>Course</dt><dd>ME 396 CFD with Professional Simulation Tools, Özyeğin University</dd></div>
+      <div><dt>Tools</dt><dd>STAR-CCM+, SolidWorks</dd></div>
+    </dl>
+  </div>
+</header>
+
+<main class="wrap detail prose">
+
+  <section>
+    <h2>Setup</h2>
+    <ul>
+      <li><b>Geometry:</b> NASA's Ingenuity model (1.2 m rotor span), converted in SolidWorks and imported into STAR-CCM+. Boolean operations created a stationary fluid region and two rotating cylinders, one per rotor.</li>
+      <li><b>Rotation:</b> two moving reference frames turning in opposite directions, with interfaces between the regions set up by hand so that the shared walls behave correctly.</li>
+      <li><b>Atmosphere:</b> CO<sub>2</sub> at 0.020 kg/m³ and a dynamic viscosity of 1.37 × 10<sup>−5</sup> Pa·s. Steady RANS with realizable k–ε and coupled flow.</li>
+      <li><b>Mesh:</b> polyhedral with 15 prism layers on the blades and a 2 cm base size in the rotor regions (10 cm outside them). Finer sizes did not fit in memory.</li>
+      <li><b>Cases:</b> 2400 and 3000 rpm. The inflow speeds (27.2 and 41.1 m/s) follow from the 0.18 advance ratio in NASA's design report.</li>
+    </ul>
+    <div class="figs">
+      <figure class="photo"><a href="img/mars-geometry.webp" data-lightbox><img src="img/mars-geometry.webp" alt="Imported Ingenuity geometry" loading="lazy"></a><figcaption>Imported Ingenuity geometry</figcaption></figure>
+      <figure class="photo"><a href="img/mars-rotor-regions.webp" data-lightbox><img src="img/mars-rotor-regions.webp" alt="Rotating regions for the upper and lower rotor" loading="lazy"></a><figcaption>Rotating regions for the upper and lower rotor</figcaption></figure>
+    </div>
+  </section>
+
+  <section>
+    <h2>Results</h2>
+    <ul>
+      <li>Thrust was 41–45 N at 2400 rpm and about 70 N at 3000 rpm. Ingenuity weighs 4.45 N on Mars (1.2 kg × 3.71 m/s²), so on these numbers the rotor lifts it easily.</li>
+      <li>The air leaves the rotor faster than it enters, and the higher speed gives a larger pressure difference across the blades, as expected.</li>
+    </ul>
+    <div class="figs three">
+      <figure class="photo"><a href="img/mars-velocity.webp" data-lightbox><img src="img/mars-velocity.webp" alt="Velocity at the rotor mid-plane, 2400 rpm" loading="lazy"></a><figcaption>Velocity at the rotor mid-plane, 2400 rpm</figcaption></figure>
+      <figure class="photo"><a href="img/mars-vectors.webp" data-lightbox><img src="img/mars-vectors.webp" alt="Velocity vectors through the rotor, 2400 rpm" loading="lazy"></a><figcaption>Velocity vectors through the rotor, 2400 rpm</figcaption></figure>
+      <figure class="photo"><a href="img/mars-pressure.webp" data-lightbox><img src="img/mars-pressure.webp" alt="Pressure on the upper rotor plane, 3000 rpm" loading="lazy"></a><figcaption>Pressure on the upper rotor plane, 3000 rpm</figcaption></figure>
+    </div>
+  </section>
+
+  <section>
+    <h2>What we would do differently</h2>
+    <p>This was our first rotor simulation, and the report is open about its limits:</p>
+    <ul>
+      <li>Thrust was still slowly falling after 1000 iterations, so the values above are not fully converged.</li>
+      <li>A run with the rotation switched off gave similar results, and the pressure on the blade sections came out reversed. This suggests the rotating-frame setup was not doing what we intended.</li>
+      <li>Next time: verify the rotating frame on a simple case first, use surface and volume controls to get a leaner mesh, run more iterations, and try lower speeds.</li>
+    </ul>
+  </section>
+
+  <div class="next-links"><a class="btn" href="projects.html">All projects</a><a class="btn" href="cv.html">CV</a></div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="yr"></span> Doruk Fetin Çelik</span>
+    <span class="mono"><a href="mailto:dorukfcelik@gmail.com">Email</a> · <a href="https://linkedin.com/in/fetin" target="_blank" rel="noopener">LinkedIn</a></span>
+  </div>
+</footer>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Image viewer" hidden>
+  <button class="x" aria-label="Close">✕</button>
+  <button class="prev" aria-label="Previous image">‹</button>
+  <figure><img alt=""><figcaption></figcaption></figure>
+  <button class="next" aria-label="Next image">›</button>
+</div>
+
+<script src="assets/main.js"></script>
+</body>
+</html>
