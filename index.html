@@ -98,6 +98,7 @@ h2::after{content:"";flex:1;height:1px;background:var(--line)}
 @media (max-width:640px){.media img,.media.tall img{height:200px}}
 .badges{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:14px 0 4px}
 .badge{border:1px solid var(--line);border-radius:10px;padding:8px 12px;background:var(--bg)}
+.badge:last-child:nth-child(odd){grid-column:1/-1}
 .badge b{display:block;font-size:14px}
 .badge span{font-size:12px;color:var(--muted)}
 .rover{display:grid;grid-template-columns:1.1fr 1fr;gap:20px;align-items:start}
@@ -234,11 +235,12 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
         <div>
           <span class="tool mono">Mars rover · 2023 – 2024</span>
           <h3 style="font-size:18px">Project &amp; Mechanical Team Leader</h3>
-          <p>I worked on the team's rovers at four international competitions. I led mechanical design and integration across the team: the chassis, a six-DOF robotic arm with cycloidal gearboxes, the rocker-bogie suspension, and lightweight gyroid-lattice wheels designed in nTop. The work included structural FEA, topology optimization, GD&amp;T drawings, BOMs and budgeting.</p>
+          <p>I worked on the team's rovers at five competitions. I led mechanical design and integration across the team: the chassis, a six-DOF robotic arm with cycloidal gearboxes, the rocker-bogie suspension, and lightweight gyroid-lattice wheels designed in nTop. The work included structural FEA, topology optimization, GD&amp;T drawings, BOMs and budgeting.</p>
           <div class="badges">
             <div class="badge"><b>URC 2023</b><span>University Rover Challenge · Utah, USA</span></div>
             <div class="badge"><b>URC 2024</b><span>University Rover Challenge · Utah, USA</span></div>
-            <div class="badge"><b>TEKNOFEST ARC 2024</b><span>Anatolian Rover Challenge · Türkiye</span></div>
+            <div class="badge"><b>ARC 2024</b><span>Anatolian Rover Challenge · Türkiye</span></div>
+            <div class="badge"><b>TEKNOFEST</b><span>Technology Festival Competitions · Türkiye</span></div>
             <div class="badge"><b>ERC 2024</b><span>European Rover Challenge · 3rd in Presentation Task</span></div>
           </div>
         </div>
@@ -274,7 +276,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
         <div class="sub">Özyeğin University Rover Team · Istanbul</div>
         <ul>
           <li>Led mechanical design and cross-team integration, including budgets, requirements, risk assessments, GD&amp;T and BOMs.</li>
-          <li>Competed at URC 2023, URC 2024, TEKNOFEST ARC 2024 and ERC 2024 (<a href="#rover">see above</a>).</li>
+          <li>Competed at URC 2023, URC 2024, ERC 2024, ARC 2024 and TEKNOFEST (<a href="#rover">see above</a>).</li>
           <li>Co-authored a paper on modular robotic platforms submitted to IAC 2024. AIDAA Student Challenge finalist.</li>
         </ul>
       </div>
