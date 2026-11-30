@@ -101,8 +101,18 @@ h2::after{content:"";flex:1;height:1px;background:var(--line)}
 .badge b{display:block;font-size:14px}
 .badge span{font-size:12px;color:var(--muted)}
 .rover{display:grid;grid-template-columns:1.1fr 1fr;gap:20px;align-items:start}
-.rover .media{margin:0;border-radius:12px;border:1px solid var(--line)}
 @media (max-width:760px){.rover{grid-template-columns:1fr}}
+.photo{margin:0;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:var(--bg)}
+.photo a{display:block}
+.photo img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;transition:transform .4s}
+.photo.light img{background:#fff}
+.photo a:hover img{transform:scale(1.03)}
+.photo figcaption{font-size:12.5px;color:var(--muted);padding:8px 12px}
+.hero-photo img{aspect-ratio:16/10}
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:20px}
+@media (max-width:640px){.gallery{grid-template-columns:1fr 1fr}.gallery .photo:last-child{grid-column:1/-1}}
+.credit{font-size:12px;color:var(--muted);margin-top:10px}
+@media (prefers-reduced-motion:reduce){.photo a:hover img{transform:none}}
 
 .skills{display:grid;gap:14px}
 .skill-row{display:grid;grid-template-columns:170px 1fr;gap:20px;align-items:start}
@@ -232,10 +242,26 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
             <div class="badge"><b>ERC 2024</b><span>European Rover Challenge · 3rd in Presentation Task</span></div>
           </div>
         </div>
-        <div class="media">
-          <a href="img/rover-topology.webp" target="_blank"><img src="img/rover-topology.webp" alt="Topology-optimized rover chassis plate" loading="lazy"></a>
-        </div>
+        <figure class="photo hero-photo">
+          <a href="img/rover-erc2024.webp" target="_blank"><img src="img/rover-erc2024.webp" alt="OzU Rover ARES-II on the field at the European Rover Challenge 2024" loading="lazy"></a>
+          <figcaption>ARES-II on the field at ERC 2024</figcaption>
+        </figure>
       </div>
+      <div class="gallery">
+        <figure class="photo">
+          <a href="img/rover-ares2-arm.webp" target="_blank"><img src="img/rover-ares2-arm.webp" alt="ARES-II with its six-DOF robotic arm" loading="lazy"></a>
+          <figcaption>ARES-II with the six-DOF arm</figcaption>
+        </figure>
+        <figure class="photo">
+          <a href="img/rover-team-2024.webp" target="_blank"><img src="img/rover-team-2024.webp" alt="OzU Rover Team 2024 with the rover" loading="lazy"></a>
+          <figcaption>OzU Rover Team, 2024</figcaption>
+        </figure>
+        <figure class="photo light">
+          <a href="img/rover-topology.webp" target="_blank"><img src="img/rover-topology.webp" alt="Topology-optimized rover chassis plate" loading="lazy" style="object-fit:contain"></a>
+          <figcaption>Topology-optimized chassis plate</figcaption>
+        </figure>
+      </div>
+      <p class="credit">Rover photos: OzU Rover Team.</p>
     </div>
   </section>
 
